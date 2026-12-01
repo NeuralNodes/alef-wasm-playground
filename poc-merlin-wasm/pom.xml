@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>nl.belastingdienst.brm.alef.wasm</groupId>
+    <artifactId>poc-merlin-wasm</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <teavm.version>0.17.0</teavm.version>
+    </properties>
+
+    <dependencies>
+        <!-- Single ALEF WASM runtime JAR (transitively brings alefRuntime + merlin without SOAP/Jackson XML) -->
+        <dependency>
+            <groupId>nl.belastingdienst.brm.alef</groupId>
+            <artifactId>merlin-wasm</artifactId>
+            <version>0.0.0</version>
+        </dependency>
+
+        <!-- TeaVM Java standard library (classlib) + JS/WASM interop -->
+        <dependency>
+            <groupId>org.teavm</groupId>
+            <artifactId>teavm-classlib</artifactId>
+            <version>${teavm.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.teavm</groupId>
+            <artifactId>teavm-jso-apis</artifactId>
+            <version>${teavm.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.teavm</groupId>
+            <artifactId>teavm-interop</artifactId>
+            <version>${teavm.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.teavm</groupId>
+                <artifactId>teavm-maven-plugin</artifactId>
+                <version>${teavm.version}</version>
+                <executions>
+                    <execution>
+                        <id>copy-wasm-gc-runtime</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-webassembly-gc-runtime</goal>
+                        </goals>
+                        <configuration>
+                            <targetDirectory>${project.build.directory}/wasm</targetDirectory>
+                            <runtimeFileName>merlin.wasm-runtime.js</runtimeFileName>
+                            <modular>true</modular>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>build-wasm-gc</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <targetType>WEBASSEMBLY_GC</targetType>
+                            <mainClass>nl.belastingdienst.merlin.wasm.MerlinWasmEntrypoint</mainClass>
+                            <targetDirectory>${project.build.directory}/wasm</targetDirectory>
+                            <targetFileName>merlin.wasm</targetFileName>
+                            <optimizationLevel>ADVANCED</optimizationLevel>
+                            <debugInformationGenerated>false</debugInformationGenerated>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

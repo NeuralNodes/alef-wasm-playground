@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALEF SMI + Merlin WASM Playground</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div class="brand-text">
+        <span class="brand-title">ALEF SMI + Merlin WASM Playground</span>
+        <span class="brand-sub" id="smiStats">SMI laden…</span>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" aria-label="Hoofdweergave">
+      <button id="modeExplorer" class="mode-btn active" data-mode="explorer">SMI Viewer</button>
+      <button id="modeRunner" class="mode-btn" data-mode="runner">Unit-Test &amp; Debug Runner</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <label class="scope-picker" title="Beperk weergave tot de forward-sluiting van één Service (ADR-03)">
+        <span>Scope:</span>
+        <select id="serviceScopeSelect">
+          <option value="">Volledige SMI</option>
+        </select>
+      </label>
+
+      <label class="btn ghost sm" for="smiFileInput" title="Laad een eigen smi_*.json bestand (of sleep het op het venster)">
+        Laad SMI JSON
+      </label>
+      <input type="file" id="smiFileInput" accept=".json,application/json" hidden>
+
+      <span class="engine-pill mock" id="engineStatusPill" title="Huidige rekenengine in de Web Worker">
+        <span class="dot"></span>
+        <span id="engineStatusText">Worker: SMI Mock</span>
+      </span>
+
+      <button class="icon-btn" id="themeToggle" title="Wissel licht / donker thema">◐</button>
+    </div>
+  </header>
+
+  <div class="drop-overlay hidden" id="dropOverlay">
+    <div class="drop-box">
+      <strong>Laat los om SMI JSON te openen</strong>
+      <span>Ondersteunt elke ALEF <code>smi_*.json</code> export (met optioneel <code>testSets</code> veld)</span>
+    </div>
+  </div>
+
+  <main class="layout">
+    <!-- LINKERPANEEL: Navigatie / Scope -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="search-box">
+          <input type="search" id="navSearch" placeholder="Zoek concept, regel, attribuut of SMI-key…">
+        </div>
+        <div class="concept-pills" id="conceptPills"></div>
+      </div>
+      <div class="sidebar-meta" id="navMeta">0 elementen</div>
+      <div class="sidebar-list" id="navList"></div>
+    </aside>
+
+    <!-- MIDDENPANEEL: SMI Viewer OF Test Runner -->
+    <section class="stage" id="stage">
+      <!-- Explorer toolbar -->
+      <div class="stage-bar" id="explorerBar">
+        <div class="history-btns">
+          <button class="icon-btn sm" id="btnBack" disabled title="Vorige">←</button>
+          <button class="icon-btn sm" id="btnForward" disabled title="Volgende">→</button>
+        </div>
+        <div class="breadcrumbs" id="breadcrumbs">Selecteer een rootnode links</div>
+        <div class="stage-bar-right">
+          <label class="toggle-inline" title="Toon {o0:...} origin-markers in regelteksten (voorbereid op tracing)">
+            <input type="checkbox" id="toggleOrigins">
+            <span>Origins</span>
+          </label>
+          <button class="btn ghost sm" id="btnShowRawJson" title="Toon ruwe SMI JSON voor geselecteerde node">JSON</button>
+        </div>
+      </div>
+
+      <div class="stage-body" id="explorerView"></div>
+      <div class="stage-body hidden" id="runnerView"></div>
+    </section>
+
+    <!-- RECHTERPANEEL: Relaties / Live Debug & WASM Protocol Inspector -->
+    <aside class="inspector" id="inspector">
+      <div class="inspector-tabs">
+        <button class="ins-tab active" data-ins="context">Context &amp; Refs</button>
+        <button class="ins-tab" data-ins="protocol">WASM Protocol</button>
+      </div>
+      <div class="inspector-body" id="inspectorContext"></div>
+      <div class="inspector-body hidden" id="inspectorProtocol"></div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

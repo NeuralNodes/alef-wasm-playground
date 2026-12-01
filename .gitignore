@@ -1,0 +1,13 @@
+# Maven / Java build output (de demo-WASM bundel staat bewust ingecheckt in spa/wasm/)
+poc-merlin-wasm/target/
+*.class
+*.jar
+*.log
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+*.iml
+.vscode/

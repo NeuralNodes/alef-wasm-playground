@@ -256,14 +256,14 @@ function renderExplorer() {
   view.querySelectorAll('[data-run-testset]').forEach(btn => {
     btn.addEventListener('click', () => {
       setMode('runner');
-      runnerUI.loadTestGevalFromSmi(btn.dataset.runTestset, null);
+      runnerUI.selectTestSet(btn.dataset.runTestset, { caseId: '__all__', autoRun: true });
     });
   });
   view.querySelectorAll('[data-run-testgeval]').forEach(btn => {
     btn.addEventListener('click', () => {
       const [tsId, tgId] = btn.dataset.runTestgeval.split('|');
       setMode('runner');
-      runnerUI.loadTestGevalFromSmi(tsId, tgId);
+      runnerUI.selectTestSet(tsId, { caseId: tgId, autoRun: true });
     });
   });
 }
@@ -462,6 +462,7 @@ window.addEventListener('drop', (e) => {
   try {
     const res = await merlinClient.loadWasm('./wasm/merlin.wasm-runtime.js', './wasm/merlin.wasm');
     updateEnginePill(res.mode);
+    runnerUI.setWasmCapabilities(res.capabilities || null);
     if (state.mode === 'runner') runnerUI.render();
   } catch {
     // Blijf stil op SMI Mock als er geen .wasm aanwezig is

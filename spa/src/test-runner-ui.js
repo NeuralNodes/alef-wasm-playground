@@ -1,13 +1,11 @@
 /**
  * Interactieve Unit-Test & Live Debug-Inspector UI (ADR-06 / ADR-07).
  *
- * Laat gebruikers binnen de gekozen Service-scope (of volledige SMI):
- *  - Een TeaVM `.wasm` + JS-runtime koppelen (of testen met de SMI Mock)
- *  - Snelle WASM-presets laden (WerkdagenTest, TestModel 1 met rollen/objectcreatie, TestModel 2 met enums/hiërarchie)
- *  - Bestaande TestSet/TestGeval (uit top-level `testSets`) inladen OF ad-hoc objecten & feiten samenstellen op SMI-keys
- *  - Een levende `MerlinSession` starten (`createSession`)
- *  - Verwachtingen controleren (`checkExpectations`: attribute, feature, roleCount, objectCount)
- *  - Interactief door de live object- en relatiegraaf wandelen (rollen volgen, rule-created objecten inspecteren, lazy evalueren)
+ * Ontworpen voor snelle, foutloze executie:
+ *  - Eén heldere bovenbalk: kies een WASM-compatibele SMI TestSet (of rijke WASM-demo) + TestGeval → klik ▶ Run
+ *  - Ondersteunt zowel het draaien van een volledige TestSet (alle TestGevallen in één klik) als live lazy inspectie
+ *  - Actieve Regelgroepen & Parametersets als schone chip-lijst met zoekbare picker (gegroepeerd op WASM-beschikbaarheid)
+ *  - Inklapbare WASM-instellingen (geen permanente URL-rommel in beeld)
  */
 
 import { esc } from './smi-renderer.js';
@@ -19,7 +17,7 @@ const REG = 'e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__';
 const WASM_PRESETS = [
   {
     id: 'werkdagen',
-    label: '1. WerkdagenTest (Datums & Dagsoorten)',
+    label: 'WerkdagenTest — Datums & Dagsoorten',
     badge: 'RegelsMetDagsoorten',
     serviceScopeId: WKD + '4887577146291511218',
     description: 'Berekent vervaldag, dagtekening en werkdagen/dinsdagen met Parameterset + BigRational.',
@@ -47,7 +45,7 @@ const WASM_PRESETS = [
   },
   {
     id: 'testmodel1',
-    label: '2. TestModel 1 (Meervoudige objecten, Rollen & Objectcreatie)',
+    label: 'TestModel 1 — Meervoudige objecten, Rollen & Objectcreatie',
     badge: 'TestRegels 1',
     serviceScopeId: '',
     description: 'Donald Duck creëert Huisdier "Pluto" + feit "baasje van"; Rataplan creëert Persoon "Lucky Luke" + feit "aanval op"; Mickey Mouse is via invoerfeit baasje van Fikkie.',
@@ -57,35 +55,35 @@ const WASM_PRESETS = [
     objects: [
       {
         id: 'p1',
-        type: GEG + '5308915033918683372', // Persoon
+        type: GEG + '5308915033918683372',
         attributes: [{ key: GEG + '5308915033918683423', value: 'Donald Duck' }],
         features: [],
       },
       {
         id: 'p2',
-        type: GEG + '5308915033918683372', // Persoon
+        type: GEG + '5308915033918683372',
         attributes: [{ key: GEG + '5308915033918683423', value: 'Mickey Mouse' }],
         features: [],
       },
       {
         id: 'h1',
-        type: GEG + '5308915033918683392', // Huisdier
+        type: GEG + '5308915033918683392',
         attributes: [{ key: GEG + '1165937504481329139', value: 'Fikkie' }],
         features: [],
       },
       {
         id: 'r1',
-        type: GEG + '7593368399143898989', // Roofdier
+        type: GEG + '7593368399143898989',
         attributes: [{ key: GEG + '7593368399143900090', value: 'Rataplan' }],
         features: [],
       },
     ],
     facts: [
       {
-        type: GEG + '5308915033918707770', // baasje van
+        type: GEG + '5308915033918707770',
         roles: {
-          [GEG + '5308915033918708060']: 'p2', // baasje = Mickey Mouse
-          [GEG + '5308915033918710721']: 'h1', // gezelschapsdier = Fikkie
+          [GEG + '5308915033918708060']: 'p2',
+          [GEG + '5308915033918710721']: 'h1',
         },
       },
     ],
@@ -100,7 +98,7 @@ const WASM_PRESETS = [
   },
   {
     id: 'testmodel2',
-    label: '3. TestModel 2 (Enums, Hiërarchie-rollen & Objectcreatie)',
+    label: 'TestModel 2 — Enums, Hiërarchie-rollen & Objectcreatie',
     badge: 'TestRegels 2',
     serviceScopeId: '',
     description: 'Werknemers met enum Vervoerswijze (OV / Fiets / Skateboard) + zelf-referentie "onderknuppel" → creëert live TegemoetkomingObj (100 en 250).',
@@ -110,29 +108,29 @@ const WASM_PRESETS = [
     objects: [
       {
         id: 'w1',
-        type: GEG + '4936105317114451334', // Werknemer
+        type: GEG + '4936105317114451334',
         attributes: [{ key: GEG + '4936105317114454756', value: 'OV' }],
         features: [],
       },
       {
         id: 'w2',
-        type: GEG + '4936105317114451334', // Werknemer
+        type: GEG + '4936105317114451334',
         attributes: [{ key: GEG + '4936105317114454756', value: 'Fiets' }],
         features: [],
       },
       {
         id: 'w3',
-        type: GEG + '4936105317114451334', // Werknemer
+        type: GEG + '4936105317114451334',
         attributes: [{ key: GEG + '4936105317114454756', value: 'Skateboard' }],
         features: [],
       },
     ],
     facts: [
       {
-        type: GEG + '8220867309770704303', // onderknuppel
+        type: GEG + '8220867309770704303',
         roles: {
-          [GEG + '8220867309770704305']: 'w1', // rapporterende = w1
-          [GEG + '8220867309770704335']: 'w2', // leidinggevende = w2
+          [GEG + '8220867309770704305']: 'w1',
+          [GEG + '8220867309770704335']: 'w2',
         },
       },
     ],
@@ -145,7 +143,7 @@ const WASM_PRESETS = [
   },
   {
     id: 'huis_consistentie',
-    label: '4. Huis (Consistentieregel)',
+    label: 'Huis — Consistentieregel',
     badge: 'Huis',
     serviceScopeId: '',
     description: 'Consistentieregel "Een schuurtje is geen huis" (woonoppervlak ≥ 10 én aantal ramen ≥ 2): villa is consistent, schuurtje is inconsistent.',
@@ -155,7 +153,7 @@ const WASM_PRESETS = [
     objects: [
       {
         id: 'villa',
-        type: GEG + '5456517146936293378', // Huis
+        type: GEG + '5456517146936293378',
         attributes: [
           { key: GEG + '5456517146936293408', value: '50' },
           { key: GEG + '5456517146936293566', value: '4' },
@@ -164,7 +162,7 @@ const WASM_PRESETS = [
       },
       {
         id: 'schuurtje',
-        type: GEG + '5456517146936293378', // Huis
+        type: GEG + '5456517146936293378',
         attributes: [
           { key: GEG + '5456517146936293408', value: '6' },
           { key: GEG + '5456517146936293566', value: '1' },
@@ -181,7 +179,7 @@ const WASM_PRESETS = [
   },
   {
     id: 'condities_kenmerken',
-    label: '5. Condities (Kenmerken)',
+    label: 'SamengesteldeCondities — Kenmerken & Tellingen',
     badge: 'SamengesteldeCondities',
     serviceScopeId: '',
     description: 'Invoer-kenmerken (a, b, c, d) op "bak" leiden afgeleide kenmerken af (alle, geen, ten minste 2, ten hoogste 2, precies 2).',
@@ -191,7 +189,7 @@ const WASM_PRESETS = [
     objects: [
       {
         id: 'bak_twee',
-        type: GEG + '3348627138562164923', // bak
+        type: GEG + '3348627138562164923',
         attributes: [],
         features: [
           { key: GEG + '3348627138562165736', value: true },
@@ -200,7 +198,7 @@ const WASM_PRESETS = [
       },
       {
         id: 'bak_alle',
-        type: GEG + '3348627138562164923', // bak
+        type: GEG + '3348627138562164923',
         attributes: [],
         features: [
           { key: GEG + '3348627138562165736', value: true },
@@ -232,11 +230,30 @@ export class TestRunnerUI {
 
     this.index = null;
     this.serviceScopeId = '';
-    this.activePresetId = null;
+
+    // WASM capabilities (populated as soon as TeaVM WASM loads)
+    this.wasmCaps = null;
+    this.wasmRgs = new Set();
+    this.wasmOts = new Set();
+    this.wasmFts = new Set();
+    this.wasmPsets = new Set();
+
+    // Toolbar & picker UI state
     this.wasmJsUrl = './wasm/merlin.wasm-runtime.js';
     this.wasmBinUrl = './wasm/merlin.wasm';
+    this.showWasmSettings = false;
+    this.showAllTestSets = false;
+    this.rgPickerOpen = false;
+    this.rgPickerQuery = '';
+    this.psPickerOpen = false;
 
-    // Editable scenario state (uses SMI-keys!)
+    // Selection state: either a SMI TestSet ('ts:<id>') or a built-in WASM preset ('preset:<id>')
+    this.selectedSourceKey = '';
+    this.selectedTestSetId = null;
+    this.selectedCaseId = '__all__'; // '__all__' | <testGeval.id>
+    this.activePresetId = null;
+
+    // Editable single-case scenario state (uses SMI-keys)
     this.workingDate = '2025-01-01T00:00:00';
     this.lazyEval = true;
     this.selectedRuleContextIds = [];
@@ -245,41 +262,81 @@ export class TestRunnerUI {
     this.facts = [];
     this.expectations = [];
 
-    // Live session state
+    // Results & live session state
+    this.suiteRunResult = null; // { testSetId, testSetName, totalCases, passedCases, totalAssertions, passedAssertions, durationMs, engine, cases: [...] }
     this.activeSessionId = null;
+    this.activeSessionLabel = '';
     this.sessionObjects = [];
     this.sessionFacts = [];
     this.selectedInspectObjectId = null;
     this.inspectedObjectData = null;
-    this.navTrail = []; // [{ objectId, label, viaRole }]
+    this.navTrail = [];
     this.lastCheckResult = null;
     this.lastConsistencyResult = null;
     this.lastError = null;
+    this.isRunning = false;
+  }
+
+  setWasmCapabilities(caps) {
+    this.wasmCaps = caps || null;
+    this.wasmRgs = new Set(caps?.regelgroepen || []);
+    this.wasmOts = new Set(caps?.objectTypes || []);
+    this.wasmFts = new Set(caps?.factTypes || []);
+    this.wasmPsets = new Set(caps?.parameterSets || []);
+    // Pick a clean default WASM-backed TestSet once SMI + WASM are both ready
+    if (this.index && (!this.selectedSourceKey || (this.activePresetId === 'werkdagen' && !this.activeSessionId && !this.suiteRunResult))) {
+      this.pickDefaultSelection();
+    }
+    this.render();
   }
 
   setSmi(index, serviceScopeId = '') {
     this.index = index;
     this.serviceScopeId = serviceScopeId || '';
-    this.resetScenarioForScope();
+    this.selectedSourceKey = '';
+    this.pickDefaultSelection();
     this.render();
   }
 
   setServiceScope(serviceScopeId) {
     this.serviceScopeId = serviceScopeId || '';
-    this.resetScenarioForScope();
+    if (!this.index) return;
+    // If a Service is chosen in topbar, try to select a matching WASM-supported TestSet or preset
+    if (this.serviceScopeId) {
+      const scopeIds = this.index.getServiceScopeRootIds(this.serviceScopeId);
+      const matchingTs = this.getWasmSupportedTestSets().find(ts =>
+        (ts.ruleContexts || []).some(rgId => scopeIds?.has(rgId))
+      );
+      if (matchingTs) {
+        this.selectTestSet(matchingTs.id, { caseId: '__all__', autoRun: false });
+        return;
+      }
+      const matchingPreset = WASM_PRESETS.find(p => p.serviceScopeId === this.serviceScopeId);
+      if (matchingPreset) {
+        this.applyPreset(matchingPreset.id, { autoRun: false });
+        return;
+      }
+    }
     this.render();
   }
 
-  getScopedRoots() {
-    if (!this.index) return [];
-    const scopeIds = this.serviceScopeId ? this.index.getServiceScopeRootIds(this.serviceScopeId) : null;
-    return this.index.rootnodes.filter(r => !scopeIds || scopeIds.has(r.id));
+  pickDefaultSelection() {
+    if (!this.index) return;
+    const supported = this.getWasmSupportedTestSets();
+    const preferred = supported.find(t => (t.name || t.presentation) === 'WerkdagenTest') || supported[0];
+    if (preferred) {
+      this.selectTestSet(preferred.id, { caseId: '__all__', autoRun: false, silent: true });
+      return;
+    }
+    this.applyPreset('werkdagen', { autoRun: false, silent: true });
   }
 
-  getScopedObjectTypes() {
-    const roots = this.getScopedRoots();
+  // ---------- SMI & Capabilities helpers ----------
+
+  getAllObjectTypes() {
+    if (!this.index) return [];
     const out = [];
-    for (const r of roots) {
+    for (const r of this.index.rootnodes) {
       if (r.concept === 'ObjectModel') {
         for (const el of r.elem || []) {
           if (el.concept === 'ObjectType') out.push({ ...el, _model: r });
@@ -289,10 +346,10 @@ export class TestRunnerUI {
     return out;
   }
 
-  getScopedFeitTypes() {
-    const roots = this.getScopedRoots();
+  getAllFeitTypes() {
+    if (!this.index) return [];
     const out = [];
-    for (const r of roots) {
+    for (const r of this.index.rootnodes) {
       if (r.concept === 'ObjectModel') {
         for (const el of r.elem || []) {
           if (el.concept === 'FeitType') out.push({ ...el, _model: r });
@@ -302,21 +359,42 @@ export class TestRunnerUI {
     return out;
   }
 
-  getScopedRegelgroepen() {
-    return this.getScopedRoots().filter(r => r.concept === 'Regelgroep');
+  getAllRegelgroepen() {
+    if (!this.index) return [];
+    return this.index.rootnodes.filter(r => r.concept === 'Regelgroep');
   }
 
-  getScopedParametersets() {
-    return this.getScopedRoots().filter(r => r.concept === 'Parameterset');
+  getAllParametersets() {
+    if (!this.index) return [];
+    return this.index.rootnodes.filter(r => r.concept === 'Parameterset');
+  }
+
+  /** ObjectTypes relevant for the active scenario (always includes types already used in objects, plus WASM-known types) */
+  getRelevantObjectTypes() {
+    const all = this.getAllObjectTypes();
+    const usedIds = new Set(this.objects.map(o => o.type));
+    if (this.wasmOts.size > 0) {
+      const relevant = all.filter(ot => usedIds.has(ot.id) || this.wasmOts.has(ot.id));
+      if (relevant.length) return relevant;
+    }
+    return all;
+  }
+
+  getRelevantFeitTypes() {
+    const all = this.getAllFeitTypes();
+    const usedIds = new Set(this.facts.map(f => f.type));
+    if (this.wasmFts.size > 0) {
+      const relevant = all.filter(ft => usedIds.has(ft.id) || this.wasmFts.has(ft.id));
+      if (relevant.length) return relevant;
+    }
+    return all;
   }
 
   getRolesForObjectType(otId) {
-    const fts = this.getScopedFeitTypes();
     const out = [];
-    for (const ft of fts) {
+    for (const ft of this.getAllFeitTypes()) {
       for (const rol of ft.rollen || []) {
-        const ownerRef = rol.eigenaar?.$ref;
-        if (ownerRef === otId) {
+        if (rol.eigenaar?.$ref === otId) {
           out.push({ id: rol.id, name: rol.presentation, feitName: ft.presentation });
         }
       }
@@ -324,19 +402,178 @@ export class TestRunnerUI {
     return out;
   }
 
-  applyPreset(presetId) {
+  /**
+   * Resolve generated expectation objectId aliases like "Persoon0" or "Roofdier0"
+   * (emitted when TestSpraak references an object by type/index rather than variable name)
+   * against the TestGeval's actual input objects.
+   */
+  resolveExpectationForObjects(ex, objects) {
+    if (!ex || ex.kind === 'objectCount' || (ex.kind === 'consistent' && !ex.objectId)) {
+      return { ...ex };
+    }
+    if (objects.some(o => o.id === ex.objectId)) {
+      return { ...ex };
+    }
+    const m = /^(.+?)(\d+)$/.exec(ex.objectId || '');
+    if (m && this.index) {
+      const typeName = m[1].toLowerCase();
+      const idx = Number(m[2]);
+      const matches = objects.filter(o => {
+        const otNode = this.index.resolveRef(o.type)?.node;
+        const name = (otNode?.presentation || '').replace(/\s+/g, '').toLowerCase();
+        return name === typeName;
+      });
+      if (matches[idx]) {
+        return { ...ex, objectId: matches[idx].id };
+      }
+    }
+    return { ...ex };
+  }
+
+  /** Check whether a TestSet can execute cleanly in the currently loaded WASM module */
+  getTestSetWasmStatus(ts) {
+    if (!this.wasmCaps || !this.wasmRgs.size) {
+      return { supported: false, reason: 'Geen TeaVM WASM geladen' };
+    }
+    const rgs = ts.ruleContexts || [];
+    if (!rgs.length) return { supported: false, reason: 'Geen regelgroep gekoppeld' };
+    if (!rgs.every(r => this.wasmRgs.has(r))) {
+      return { supported: false, reason: 'Regelgroep zit niet in deze merlin.wasm' };
+    }
+    const cases = ts.testGevallen || [];
+    if (!cases.length) return { supported: false, reason: 'Geen testgevallen' };
+    for (const tg of cases) {
+      for (const o of tg.objects || []) {
+        if (!this.wasmOts.has(o.type)) {
+          return { supported: false, reason: 'ObjectType zit niet in deze merlin.wasm' };
+        }
+      }
+      for (const f of tg.facts || []) {
+        if (!this.wasmFts.has(f.type)) {
+          return { supported: false, reason: 'FeitType zit niet in deze merlin.wasm' };
+        }
+      }
+      for (const ex of tg.expectations || []) {
+        const resolved = this.resolveExpectationForObjects(ex, tg.objects || []);
+        if (resolved.kind !== 'objectCount' && !(resolved.kind === 'consistent' && !resolved.objectId)) {
+          if (!(tg.objects || []).some(o => o.id === resolved.objectId)) {
+            return { supported: false, reason: `Verwachting verwijst naar gegenereerd object (${resolved.objectId}); gebruik hiervoor het WASM-demo scenario` };
+          }
+        }
+      }
+    }
+    return { supported: true, reason: '' };
+  }
+
+  getWasmSupportedTestSets() {
+    if (!this.index) return [];
+    return (this.index.testSets || []).filter(ts => this.getTestSetWasmStatus(ts).supported);
+  }
+
+  /** Check if current active scenario can run in WASM or has unsupported ruleContexts/objectTypes */
+  getCurrentScenarioWasmCheck() {
+    if (this.client.mode !== 'wasm' || !this.wasmCaps) {
+      return { ok: true, missingRgs: [], missingOts: [] };
+    }
+    const missingRgs = this.selectedRuleContextIds.filter(id => !this.wasmRgs.has(id));
+    const missingOts = this.objects.map(o => o.type).filter(id => id && !this.wasmOts.has(id));
+    return {
+      ok: missingRgs.length === 0 && missingOts.length === 0,
+      missingRgs,
+      missingOts,
+    };
+  }
+
+  // ---------- Selection & Loading ----------
+
+  selectTestSet(testSetId, { caseId = '__all__', autoRun = false, silent = false } = {}) {
+    if (!this.index) return;
+    const ts = this.index.testSets.find(t => t.id === testSetId);
+    if (!ts) return;
+
+    this.disposeActiveSessionSilent();
+    this.selectedSourceKey = `ts:${ts.id}`;
+    this.selectedTestSetId = ts.id;
+    this.selectedCaseId = caseId || '__all__';
+    this.activePresetId = null;
+    this.suiteRunResult = null;
+    this.lastCheckResult = null;
+    this.lastConsistencyResult = null;
+    this.lastError = null;
+    this.rgPickerOpen = false;
+    this.psPickerOpen = false;
+
+    const cases = ts.testGevallen || [];
+    const previewCase = this.selectedCaseId !== '__all__'
+      ? (cases.find(g => g.id === this.selectedCaseId) || cases[0])
+      : cases[0];
+
+    if (previewCase) {
+      this.populateScenarioFromTestGeval(ts, previewCase);
+    } else {
+      this.workingDate = ts.workingDate || '2025-01-01T00:00:00';
+      this.selectedRuleContextIds = (ts.ruleContexts || []).slice();
+      this.selectedParamSetIds = (ts.parameterSets || []).slice();
+      this.objects = [];
+      this.facts = [];
+      this.expectations = [];
+    }
+
+    // If this TestSet isn't in WASM, automatically show the full list so dropdown stays in sync
+    if (!this.getTestSetWasmStatus(ts).supported) {
+      this.showAllTestSets = true;
+    }
+
+    this.render();
+    if (!silent && !autoRun) {
+      const label = ts.presentation || ts.name;
+      this.onToast(this.selectedCaseId === '__all__'
+        ? `TestSet "${label}" klaar (${cases.length} gevallen)`
+        : `TestGeval "${previewCase?.presentation || previewCase?.name}" geladen`);
+    }
+    if (autoRun) {
+      this.runCurrentSelection();
+    }
+  }
+
+  /** Backwards-compatible entry point */
+  loadTestGevalFromSmi(testSetId, testGevalId) {
+    this.selectTestSet(testSetId, { caseId: testGevalId || '__all__', autoRun: false });
+  }
+
+  populateScenarioFromTestGeval(ts, tg) {
+    this.workingDate = tg.workingDate || ts?.workingDate || '2025-01-01T00:00:00';
+    this.selectedRuleContextIds = Array.isArray(tg.ruleContexts) && tg.ruleContexts.length
+      ? tg.ruleContexts.slice()
+      : (ts?.ruleContexts || []).slice();
+    this.selectedParamSetIds = Array.isArray(tg.parameterSets)
+      ? tg.parameterSets.slice()
+      : (ts?.parameterSets || []).slice();
+    this.objects = (tg.objects || []).map(o => ({
+      id: o.id,
+      type: o.type,
+      attributes: Object.entries(o.attributes || {}).map(([key, value]) => ({ key, value: String(value ?? '') })),
+      features: Object.entries(o.features || {}).map(([key, value]) => ({ key, value: Boolean(value) })),
+    }));
+    this.facts = Array.isArray(tg.facts) ? JSON.parse(JSON.stringify(tg.facts)) : [];
+    this.expectations = (tg.expectations || []).map(ex => this.resolveExpectationForObjects(ex, tg.objects || []));
+  }
+
+  applyPreset(presetId, { autoRun = false, silent = false } = {}) {
     const preset = WASM_PRESETS.find(p => p.id === presetId);
     if (!preset) return;
     this.disposeActiveSessionSilent();
+    this.selectedSourceKey = `preset:${preset.id}`;
+    this.selectedTestSetId = null;
+    this.selectedCaseId = '__single__';
     this.activePresetId = preset.id;
+    this.suiteRunResult = null;
     this.lastCheckResult = null;
+    this.lastConsistencyResult = null;
     this.lastError = null;
     this.navTrail = [];
-
-    if (preset.serviceScopeId !== this.serviceScopeId) {
-      this.serviceScopeId = preset.serviceScopeId;
-      this.onServiceScopeChange?.(this.serviceScopeId);
-    }
+    this.rgPickerOpen = false;
+    this.psPickerOpen = false;
 
     this.workingDate = preset.workingDate;
     this.selectedRuleContextIds = preset.ruleContexts.slice();
@@ -346,78 +583,17 @@ export class TestRunnerUI {
     this.expectations = JSON.parse(JSON.stringify(preset.expectations));
 
     this.render();
-    this.onToast(`Preset geladen: ${preset.label}`);
-  }
-
-  resetScenarioForScope() {
-    this.disposeActiveSessionSilent();
-    this.activePresetId = null;
-    this.lastCheckResult = null;
-    this.lastError = null;
-
-    const rgs = this.getScopedRegelgroepen();
-    const psets = this.getScopedParametersets();
-    const ots = this.getScopedObjectTypes();
-
-    this.selectedRuleContextIds = rgs.map(r => r.id);
-    this.selectedParamSetIds = psets.map(p => p.id);
-    this.facts = [];
-    this.expectations = [];
-
-    if (ots.length) {
-      const firstOt = ots[0];
-      const attrs = (firstOt.elem || []).filter(e => e.concept === 'Attribuut');
-      if (firstOt.id === WKD + '2451177311546257606') {
-        this.applyPreset('werkdagen');
-        return;
-      }
-      this.objects = [{
-        id: 'obj_1',
-        type: firstOt.id,
-        attributes: attrs.slice(0, 1).map(a => ({ key: a.id, value: '' })),
-        features: [],
-      }];
-      if (attrs.length > 1) {
-        this.expectations = [{
-          objectId: 'obj_1',
-          kind: 'attribute',
-          smiKey: attrs[1].id,
-          expected: '',
-        }];
-      }
-    } else {
-      this.objects = [];
+    if (!silent && !autoRun) this.onToast(`Demo-scenario geladen: ${preset.label}`);
+    if (autoRun) {
+      this.startSession({ runChecks: true });
     }
-  }
-
-  loadTestGevalFromSmi(testSetId, testGevalId) {
-    if (!this.index) return;
-    const ts = this.index.testSets.find(t => t.id === testSetId);
-    const tg = ts?.testGevallen?.find(g => g.id === testGevalId) || ts?.testGevallen?.[0];
-    if (!tg) return;
-    this.disposeActiveSessionSilent();
-    this.activePresetId = null;
-    if (tg.workingDate) this.workingDate = tg.workingDate;
-    if (Array.isArray(tg.ruleContexts)) this.selectedRuleContextIds = tg.ruleContexts.slice();
-    if (Array.isArray(tg.parameterSets)) this.selectedParamSetIds = tg.parameterSets.slice();
-    if (Array.isArray(tg.objects)) {
-      this.objects = tg.objects.map(o => ({
-        id: o.id,
-        type: o.type,
-        attributes: Object.entries(o.attributes || {}).map(([key, value]) => ({ key, value: String(value ?? '') })),
-        features: Object.entries(o.features || {}).map(([key, value]) => ({ key, value: Boolean(value) })),
-      }));
-    }
-    this.facts = Array.isArray(tg.facts) ? JSON.parse(JSON.stringify(tg.facts)) : [];
-    this.expectations = Array.isArray(tg.expectations) ? JSON.parse(JSON.stringify(tg.expectations)) : [];
-    this.render();
-    this.onToast(`Testgeval "${tg.presentation || tg.name}" geladen`);
   }
 
   async disposeActiveSessionSilent() {
     if (this.activeSessionId) {
       const old = this.activeSessionId;
       this.activeSessionId = null;
+      this.activeSessionLabel = '';
       this.sessionObjects = [];
       this.sessionFacts = [];
       this.selectedInspectObjectId = null;
@@ -449,38 +625,177 @@ export class TestRunnerUI {
     };
   }
 
-  async startSession({ runChecks = false } = {}) {
+  // ---------- Execution (One-Click Run) ----------
+
+  async runCurrentSelection() {
+    if (this.selectedTestSetId && this.selectedCaseId === '__all__') {
+      await this.runFullTestSet(this.selectedTestSetId);
+    } else {
+      await this.startSession({ runChecks: true });
+    }
+  }
+
+  async runFullTestSet(testSetId) {
+    const ts = this.index?.testSets?.find(t => t.id === testSetId);
+    if (!ts) return;
+    const cases = ts.testGevallen || [];
+    if (!cases.length) {
+      this.onToast('Deze TestSet bevat geen TestGevallen.');
+      return;
+    }
+
+    // Check WASM compatibility cleanly BEFORE calling WASM so we never throw raw registry errors
+    const wasmStatus = this.getTestSetWasmStatus(ts);
+    if (this.client.mode === 'wasm' && !wasmStatus.supported) {
+      this.lastError = null;
+      this.suiteRunResult = null;
+      this.render();
+      this.onToast(`TestSet niet in geladen WASM (${wasmStatus.reason}). Schakel naar Mock of kies een ⚡ WASM TestSet.`);
+      return;
+    }
+
+    this.isRunning = true;
     this.lastError = null;
+    this.suiteRunResult = null;
+    await this.disposeActiveSessionSilent();
+    this.render();
+
+    const t0 = performance.now();
+    const caseResults = [];
+    let passedCases = 0;
+    let totalAssertions = 0;
+    let passedAssertions = 0;
+
+    try {
+      for (const tg of cases) {
+        const payload = {
+          workingDate: tg.workingDate || ts.workingDate || '2025-01-01T00:00:00',
+          lazyEval: this.lazyEval,
+          ruleContexts: (Array.isArray(tg.ruleContexts) && tg.ruleContexts.length ? tg.ruleContexts : (ts.ruleContexts || [])),
+          parameterSets: (Array.isArray(tg.parameterSets) ? tg.parameterSets : (ts.parameterSets || [])),
+          objects: tg.objects || [],
+          facts: tg.facts || [],
+        };
+        const exps = (tg.expectations || []).map(ex => this.resolveExpectationForObjects(ex, tg.objects || []));
+        const ct0 = performance.now();
+        const summary = await this.client.createSession(payload);
+        let checkRes = { passed: true, results: [], engine: this.client.mode };
+        if (exps.length) {
+          checkRes = await this.client.checkExpectations(summary.sessionId, exps);
+        }
+        try { await this.client.disposeSession(summary.sessionId); } catch {}
+        const cMs = Math.round((performance.now() - ct0) * 10) / 10;
+
+        const okCount = (checkRes.results || []).filter(r => r.ok).length;
+        const totCount = (checkRes.results || []).length;
+        const passed = Boolean(checkRes.passed);
+        if (passed) passedCases++;
+        totalAssertions += totCount;
+        passedAssertions += okCount;
+
+        caseResults.push({
+          id: tg.id,
+          name: tg.presentation || tg.name,
+          passed,
+          okCount,
+          totCount,
+          durationMs: cMs,
+          results: checkRes.results || [],
+        });
+      }
+
+      const totalMs = Math.round((performance.now() - t0) * 10) / 10;
+      this.suiteRunResult = {
+        testSetId: ts.id,
+        testSetName: ts.presentation || ts.name,
+        totalCases: cases.length,
+        passedCases,
+        totalAssertions,
+        passedAssertions,
+        durationMs: totalMs,
+        engine: this.client.mode === 'wasm' ? 'teavm-merlin-wasm-gc' : 'smi-mock',
+        cases: caseResults,
+      };
+      this.onToast(`${ts.presentation || ts.name}: ${passedCases}/${cases.length} gevallen geslaagd (${totalMs} ms)`);
+    } catch (err) {
+      this.lastError = err.message || String(err);
+    } finally {
+      this.isRunning = false;
+      this.render();
+    }
+  }
+
+  async inspectSuiteCaseLive(testSetId, testGevalId) {
+    const ts = this.index?.testSets?.find(t => t.id === testSetId);
+    const tg = ts?.testGevallen?.find(g => g.id === testGevalId);
+    if (!ts || !tg) return;
+    this.populateScenarioFromTestGeval(ts, tg);
+    await this.startSession({ runChecks: true, sessionLabel: tg.presentation || tg.name, keepSuite: true });
+  }
+
+  async startSession({ runChecks = false, sessionLabel = '', keepSuite = false } = {}) {
+    this.lastError = null;
+    if (!keepSuite) this.suiteRunResult = null;
+
+    const compat = this.getCurrentScenarioWasmCheck();
+    if (!compat.ok) {
+      this.render();
+      this.onToast('Een of meer gekozen regelgroepen/objecttypes zitten niet in de geladen WASM.');
+      return;
+    }
+
+    this.isRunning = true;
+    this.render();
     try {
       await this.disposeActiveSessionSilent();
       const summary = await this.client.createSession(this.buildInitPayload());
       this.activeSessionId = summary.sessionId;
+      this.activeSessionLabel = sessionLabel || this.getCurrentLabel();
       this.sessionObjects = summary.objects || [];
       this.sessionFacts = summary.facts || [];
       this.lastCheckResult = null;
       this.lastConsistencyResult = null;
       this.navTrail = [];
 
-      if (runChecks && this.expectations.some(e => e.smiKey && (e.kind === 'objectCount' || e.kind === 'consistent' || e.objectId))) {
+      if (runChecks) {
         const activeExps = this.expectations.filter(e => e.smiKey && (e.kind === 'objectCount' || e.kind === 'consistent' || e.objectId));
-        this.lastCheckResult = await this.client.checkExpectations(this.activeSessionId, activeExps);
-        if (this.lastCheckResult.objects) this.sessionObjects = this.lastCheckResult.objects;
-        if (this.lastCheckResult.facts) this.sessionFacts = this.lastCheckResult.facts;
+        if (activeExps.length) {
+          this.lastCheckResult = await this.client.checkExpectations(this.activeSessionId, activeExps);
+          if (this.lastCheckResult.objects) this.sessionObjects = this.lastCheckResult.objects;
+          if (this.lastCheckResult.facts) this.sessionFacts = this.lastCheckResult.facts;
+        }
       }
 
       if (this.sessionObjects.length) {
-        await this.inspectSelectedObject(this.sessionObjects[0].id, false, { resetTrail: true });
-      } else {
-        this.render();
+        await this.inspectSelectedObject(this.sessionObjects[0].id, false, { resetTrail: true, skipRender: true });
       }
-      this.onToast(runChecks ? 'Sessie gestart en verwachtingen gecontroleerd' : `Live MerlinSession gestart (${this.activeSessionId})`);
+      this.onToast(runChecks
+        ? (this.lastCheckResult ? (this.lastCheckResult.passed ? '✓ Alle checks geslaagd!' : 'Afwijking gevonden in checks') : 'Live sessie gestart')
+        : `Lazy sessie gestart (${this.activeSessionId})`);
     } catch (err) {
       this.lastError = err.message || String(err);
+    } finally {
+      this.isRunning = false;
       this.render();
     }
   }
 
-  async inspectSelectedObject(objectId, evaluate = false, { viaRole = null, resetTrail = false } = {}) {
+  getCurrentLabel() {
+    if (this.activePresetId) {
+      return WASM_PRESETS.find(p => p.id === this.activePresetId)?.label || 'Demo-scenario';
+    }
+    if (this.selectedTestSetId) {
+      const ts = this.index?.testSets?.find(t => t.id === this.selectedTestSetId);
+      if (this.selectedCaseId !== '__all__') {
+        const tg = ts?.testGevallen?.find(g => g.id === this.selectedCaseId);
+        if (tg) return `${ts.presentation || ts.name} → ${tg.presentation || tg.name}`;
+      }
+      return ts?.presentation || ts?.name || 'TestSet';
+    }
+    return 'Aangepast scenario';
+  }
+
+  async inspectSelectedObject(objectId, evaluate = false, { viaRole = null, resetTrail = false, skipRender = false } = {}) {
     if (!this.activeSessionId) return;
     try {
       this.selectedInspectObjectId = objectId;
@@ -505,17 +820,16 @@ export class TestRunnerUI {
           this.navTrail = [{ objectId, label, viaRole: null }];
         }
       }
-      this.render();
+      if (!skipRender) this.render();
     } catch (err) {
       this.lastError = err.message || String(err);
-      this.render();
+      if (!skipRender) this.render();
     }
   }
 
   async followRoleTarget(fromObjectId, rolSmiKey, roleName, targetObjectId) {
     if (!this.activeSessionId) return;
     try {
-      // Explicit inspectRole call so the WASM Protocol log records role traversal too!
       const roleRes = await this.client.inspectRole(this.activeSessionId, fromObjectId, rolSmiKey);
       if (roleRes.objects) this.sessionObjects = roleRes.objects;
       if (roleRes.facts) this.sessionFacts = roleRes.facts;
@@ -567,20 +881,23 @@ export class TestRunnerUI {
     try {
       const res = await this.client.loadWasm(this.wasmJsUrl.trim(), this.wasmBinUrl.trim());
       this.onEngineModeChange(res.mode);
+      this.setWasmCapabilities(res.capabilities || null);
       this.onToast(res.mode === 'wasm' ? 'TeaVM Merlin WASM geladen!' : res.message);
-      this.render();
     } catch (err) {
       this.lastError = `WASM laden mislukt: ${err.message}`;
       this.render();
     }
   }
 
-  async handleSwitchToMock() {
+  async handleSwitchToMock({ autoRun = false } = {}) {
     const res = await this.client.loadWasm('', '');
     this.onEngineModeChange(res.mode);
     this.onToast(res.message);
     this.render();
+    if (autoRun) await this.runCurrentSelection();
   }
+
+  // ---------- Rendering ----------
 
   render() {
     if (!this.index) {
@@ -588,45 +905,146 @@ export class TestRunnerUI {
       return;
     }
 
-    const ots = this.getScopedObjectTypes();
-    const rgs = this.getScopedRegelgroepen();
-    const psets = this.getScopedParametersets();
-    const fts = this.getScopedFeitTypes();
-    const scopeService = this.serviceScopeId ? this.index.resolveRef(this.serviceScopeId)?.node : null;
+    const ots = this.getRelevantObjectTypes();
+    const fts = this.getRelevantFeitTypes();
+    const allRgs = this.getAllRegelgroepen();
+    const allPsets = this.getAllParametersets();
+
+    const supportedTestSets = this.getWasmSupportedTestSets();
+    const supportedIds = new Set(supportedTestSets.map(t => t.id));
+    const otherTestSets = (this.index.testSets || []).filter(t => !supportedIds.has(t.id));
+
+    const selectedTs = this.selectedTestSetId
+      ? this.index.testSets.find(t => t.id === this.selectedTestSetId)
+      : null;
+    const selectedTsCases = selectedTs?.testGevallen || [];
     const activePreset = WASM_PRESETS.find(p => p.id === this.activePresetId);
 
+    const compat = this.getCurrentScenarioWasmCheck();
+    const tsWasmStatus = selectedTs ? this.getTestSetWasmStatus(selectedTs) : { supported: true };
+    const wasmBlocked = this.client.mode === 'wasm' && (selectedTs ? !tsWasmStatus.supported : !compat.ok);
+
+    const isBatchMode = Boolean(selectedTs && this.selectedCaseId === '__all__');
+    const runBtnLabel = this.isRunning
+      ? 'Bezig…'
+      : isBatchMode
+        ? `▶ Run (${selectedTsCases.length} gevallen)`
+        : '▶ Run';
+
     this.el.innerHTML = `
-      <div class="wasm-banner">
-        <span class="badge ${this.client.mode === 'wasm' ? 'ok' : 'warn'}">
-          ${this.client.mode === 'wasm' ? 'TeaVM WASM actief' : 'SMI Mock-modus'}
-        </span>
-        <input type="text" id="wasmJsInput" value="${esc(this.wasmJsUrl)}" placeholder="/wasm/merlin.wasm-runtime.js" title="TeaVM JS runtime module URL">
-        <input type="text" id="wasmBinInput" value="${esc(this.wasmBinUrl)}" placeholder="/wasm/merlin.wasm" title="TeaVM .wasm binary URL">
-        <button class="btn sm" id="btnLoadWasm">Laad TeaVM WASM</button>
-        ${this.client.mode === 'wasm' ? '<button class="btn sm ghost" id="btnUseMock">Gebruik Mock</button>' : ''}
-        <button class="btn sm ghost" id="btnCaps">Capabilities</button>
-      </div>
+      <!-- 1. SCHONE COMMAND BAR: KIES TESTSET / DEMO + DIRECT RUN -->
+      <div class="runner-toolbar">
+        <div class="runner-toolbar-group">
+          <select id="selRunnerSource" class="runner-select" aria-label="Kies TestSet of WASM-demo">
+            ${supportedTestSets.length ? `
+              <optgroup label="⚡ SMI TestSets (live in TeaVM WASM)">
+                ${supportedTestSets.map(ts => `
+                  <option value="ts:${esc(ts.id)}" ${this.selectedSourceKey === `ts:${ts.id}` ? 'selected' : ''}>
+                    ⚡ ${esc(ts.presentation || ts.name)} (${(ts.testGevallen || []).length} gevallen)
+                  </option>
+                `).join('')}
+              </optgroup>
+            ` : ''}
+            <optgroup label="✨ Rijke WASM-demo's (Rollen, Objectcreatie, Enums)">
+              ${WASM_PRESETS.map(p => `
+                <option value="preset:${esc(p.id)}" ${this.selectedSourceKey === `preset:${p.id}` ? 'selected' : ''}>
+                  ✨ ${esc(p.label)}
+                </option>
+              `).join('')}
+            </optgroup>
+            ${this.showAllTestSets && otherTestSets.length ? `
+              <optgroup label="Overige SMI TestSets (niet in deze .wasm — alleen Mock)">
+                ${otherTestSets.map(ts => `
+                  <option value="ts:${esc(ts.id)}" ${this.selectedSourceKey === `ts:${ts.id}` ? 'selected' : ''}>
+                    [Mock] ${esc(ts.presentation || ts.name)} (${(ts.testGevallen || []).length} gevallen)
+                  </option>
+                `).join('')}
+              </optgroup>
+            ` : ''}
+          </select>
 
-      <div class="preset-bar">
-        <span class="preset-bar-label">WASM-scenario's:</span>
-        ${WASM_PRESETS.map(p => `
-          <button class="pill ${this.activePresetId === p.id ? 'active' : ''}" data-preset="${esc(p.id)}" title="${esc(p.description)}">
-            ${esc(p.label)}
+          ${selectedTs ? `
+            <select id="selRunnerCase" class="runner-select case-select" aria-label="Kies TestGeval">
+              <option value="__all__" ${this.selectedCaseId === '__all__' ? 'selected' : ''}>
+                Alle ${selectedTsCases.length} gevallen (hele TestSet)
+              </option>
+              ${selectedTsCases.map(g => `
+                <option value="${esc(g.id)}" ${this.selectedCaseId === g.id ? 'selected' : ''}>
+                  ${esc(g.presentation || g.name)}
+                </option>
+              `).join('')}
+            </select>
+          ` : ''}
+
+          <button class="btn run-primary" id="btnRunNow" ${this.isRunning || (!isBatchMode && !this.objects.length) ? 'disabled' : ''}>
+            ${runBtnLabel}
           </button>
-        `).join('')}
-        ${activePreset ? `<div style="width:100%;font-size:12px;color:var(--muted);margin-top:2px">${esc(activePreset.description)}</div>` : ''}
+          ${!isBatchMode ? `
+            <button class="btn ghost" id="btnStartLazy" ${this.isRunning || !this.objects.length ? 'disabled' : ''} title="Start sessie zonder direct checks te evalueren (puur lazy)">
+              Lazy sessie
+            </button>
+          ` : ''}
+        </div>
+
+        <button class="btn sm ghost" id="btnToggleWasmSettings" title="TeaVM WASM-module & Mock-instellingen">
+          ⚙ ${this.client.mode === 'wasm' ? 'WASM' : 'Mock'}
+        </button>
+
+        <div class="runner-toolbar-meta">
+          <span class="badge ${this.client.mode === 'wasm' ? 'ok' : 'warn'}">
+            ${this.client.mode === 'wasm'
+              ? `⚡ TeaVM WASM (${this.wasmRgs.size} regelgroepen · ${this.wasmOts.size} objecttypes)`
+              : 'SMI Mock-modus'}
+          </span>
+          ${activePreset ? `<span>${esc(activePreset.description)}</span>` : ''}
+          ${selectedTs && !activePreset ? `<span>TestSet uit SMI · ${selectedTsCases.length} testgevallen</span>` : ''}
+          ${otherTestSets.length ? `
+            <label class="toggle-inline" style="margin-left:auto" title="Toon ook SMI TestSets waarvan de regelgroep niet in deze .wasm is meegecompileerd">
+              <input type="checkbox" id="chkShowAllTestSets" ${this.showAllTestSets ? 'checked' : ''}>
+              <span>Toon alle ${this.index.testSets.length} SMI TestSets</span>
+            </label>
+          ` : ''}
+        </div>
       </div>
 
-      ${this.lastError ? `<div class="section-card" style="border-color:var(--err)"><div class="section-body" style="color:var(--err)"><strong>Fout:</strong> ${esc(this.lastError)}</div></div>` : ''}
+      <!-- INKLAPBARE WASM-INSTELLINGEN -->
+      ${this.showWasmSettings ? `
+        <div class="wasm-settings-drawer">
+          <input type="text" id="wasmJsInput" value="${esc(this.wasmJsUrl)}" placeholder="./wasm/merlin.wasm-runtime.js" title="TeaVM JS runtime module URL">
+          <input type="text" id="wasmBinInput" value="${esc(this.wasmBinUrl)}" placeholder="./wasm/merlin.wasm" title="TeaVM .wasm binary URL">
+          <button class="btn sm" id="btnLoadWasm">Laad WASM</button>
+          ${this.client.mode === 'wasm'
+            ? '<button class="btn sm ghost" id="btnUseMock">Gebruik Mock</button>'
+            : ''}
+          <button class="btn sm ghost" id="btnCaps">Capabilities</button>
+        </div>
+      ` : ''}
 
+      <!-- VRIENDELIJKE WAARSCHUWING BIJ NIET-GECOMPILEERDE TESTSET (GEEN CRASH) -->
+      ${wasmBlocked ? `
+        <div class="notice-banner">
+          <span>
+            <strong>Niet meegecompileerd in deze demo-WASM:</strong>
+            ${esc(selectedTs ? tsWasmStatus.reason : 'Eén of meer geselecteerde regelgroepen/objecttypes zitten niet in spa/wasm/merlin.wasm.')}
+          </span>
+          <button class="btn sm" id="btnSwitchMockAndRun" style="margin-left:auto">Draai in SMI Mock</button>
+        </div>
+      ` : ''}
+
+      ${this.lastError ? `
+        <div class="notice-banner err">
+          <strong>Fout:</strong> ${esc(this.lastError)}
+        </div>
+      ` : ''}
+
+      <!-- 2-KOLOMS HOOFDWEERGAVE -->
       <div class="runner-grid">
-        <!-- LINKS: SCENARIO & INVOER (SMI-KEYED) -->
+        <!-- LINKS: SCENARIO-CONFIGURATIE -->
         <div>
           <div class="section-card">
             <div class="section-head">
-              <span class="badge c-TestSet">1. Scenario &amp; Scope</span>
-              <h3>${scopeService ? `Service: ${esc(scopeService.presentation)}` : 'Volledige SMI'}</h3>
-              <span class="badge" style="margin-left:auto">${rgs.length} regelgroepen · ${ots.length} objecttypes</span>
+              <span class="badge c-TestSet">Scenario</span>
+              <h3>${esc(this.getCurrentLabel())}</h3>
             </div>
             <div class="section-body">
               <div class="form-row">
@@ -634,8 +1052,8 @@ export class TestRunnerUI {
                   <label for="inpWorkingDate">Rekendatum (workingDate)</label>
                   <input type="text" id="inpWorkingDate" value="${esc(this.workingDate)}">
                 </div>
-                <div class="field" style="flex:0 0 auto;min-width:120px">
-                  <label>Evaluatiemodus</label>
+                <div class="field" style="flex:0 0 auto;min-width:130px">
+                  <label>Evaluatie</label>
                   <label class="toggle-inline" style="padding:6px 0">
                     <input type="checkbox" id="chkLazyEval" ${this.lazyEval ? 'checked' : ''}>
                     <span>Lazy evaluation</span>
@@ -643,47 +1061,28 @@ export class TestRunnerUI {
                 </div>
               </div>
 
+              <!-- SCHONE ACTIEVE REGELGROEPEN CHIP-PICKER -->
               <div class="field" style="margin-bottom:10px">
-                <label>Actieve Regelgroepen (${this.selectedRuleContextIds.length}/${rgs.length})</label>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;max-height:92px;overflow-y:auto;padding:4px 0">
-                  ${rgs.length ? rgs.map(rg => {
-                    const on = this.selectedRuleContextIds.includes(rg.id);
-                    return `<button class="pill ${on ? 'active' : ''}" data-toggle-rg="${esc(rg.id)}" title="${esc(rg.id)}">${esc(rg.presentation)}</button>`;
-                  }).join('') : '<span class="empty" style="padding:0">Geen regelgroepen in scope</span>'}
-                </div>
+                <label>Actieve Regelgroepen (${this.selectedRuleContextIds.length})</label>
+                ${this.renderRuleGroupPicker(allRgs)}
               </div>
 
-              ${psets.length ? `
-                <div class="field" style="margin-bottom:10px">
-                  <label>Parametersets (${this.selectedParamSetIds.length}/${psets.length})</label>
-                  <div style="display:flex;gap:5px;flex-wrap:wrap">
-                    ${psets.map(ps => {
-                      const on = this.selectedParamSetIds.includes(ps.id);
-                      return `<button class="pill ${on ? 'active' : ''}" data-toggle-ps="${esc(ps.id)}" title="${esc(ps.id)}">${esc(ps.presentation)}</button>`;
-                    }).join('')}
-                  </div>
-                </div>
-              ` : ''}
-
-              ${this.index.testSets.length ? `
+              <!-- SCHONE PARAMETERSETS CHIP-PICKER -->
+              ${(this.selectedParamSetIds.length > 0 || allPsets.some(p => this.wasmPsets.has(p.id))) ? `
                 <div class="field">
-                  <label>Laad bestaand TestGeval uit <code>smi.testSets</code></label>
-                  <select id="selSmiTestGeval">
-                    <option value="">— kies een TestGeval —</option>
-                    ${this.index.testSets.flatMap(ts => (ts.testGevallen || []).map(g =>
-                      `<option value="${esc(ts.id)}|${esc(g.id)}">${esc(ts.presentation || ts.name)} → ${esc(g.presentation || g.name)}</option>`
-                    )).join('')}
-                  </select>
+                  <label>Parametersets (${this.selectedParamSetIds.length})</label>
+                  ${this.renderParamSetPicker(allPsets)}
                 </div>
               ` : ''}
             </div>
           </div>
 
-          <!-- OBJECTEN INVOER -->
+          <!-- INVOEROBJECTEN -->
           <div class="section-card">
             <div class="section-head">
-              <span class="badge c-ObjectModel">2. Invoerobjecten (SMI-keys)</span>
+              <span class="badge c-ObjectModel">Invoerobjecten</span>
               <h3>${this.objects.length} object(en)</h3>
+              ${isBatchMode ? '<span style="font-size:11.5px;color:var(--muted)">(voorbeeld: geval 1)</span>' : ''}
               <button class="btn sm ghost" style="margin-left:auto" id="btnAddObject" ${!ots.length ? 'disabled' : ''}>+ Object</button>
             </div>
             <div class="section-body">
@@ -691,16 +1090,16 @@ export class TestRunnerUI {
             </div>
           </div>
 
-          <!-- FEITEN (RELATIES) -->
-          ${fts.length ? `
+          <!-- FEITEN (ALLEEN TONEN ALS RELEVANT) -->
+          ${(this.facts.length > 0 || fts.length > 0) ? `
             <div class="section-card">
               <div class="section-head">
-                <span class="badge">3. Invoerfeiten / Relaties</span>
-                <h3>${this.facts.length} feit(en)</h3>
-                <button class="btn sm ghost" style="margin-left:auto" id="btnAddFact">+ Feit</button>
+                <span class="badge">Invoerfeiten</span>
+                <h3>${this.facts.length} relatie(s)</h3>
+                <button class="btn sm ghost" style="margin-left:auto" id="btnAddFact" ${!fts.length ? 'disabled' : ''}>+ Feit</button>
               </div>
               <div class="section-body">
-                ${this.facts.map((f, idx) => this.renderFactEditor(f, idx, fts)).join('') || '<div class="empty">Geen invoerrelaties ingesteld (regels kunnen nog steeds zelf feiten &amp; objecten creëren).</div>'}
+                ${this.facts.map((f, idx) => this.renderFactEditor(f, idx, fts)).join('') || '<div class="empty" style="padding:10px">Geen invoerrelaties (regels kunnen zelf feiten &amp; objecten creëren).</div>'}
               </div>
             </div>
           ` : ''}
@@ -708,48 +1107,186 @@ export class TestRunnerUI {
           <!-- VERWACHTINGEN -->
           <div class="section-card">
             <div class="section-head">
-              <span class="badge c-TestSet">4. Verwachtingen (ExpectationChecker)</span>
+              <span class="badge c-TestSet">Verwachtingen</span>
               <h3>${this.expectations.length} check(s)</h3>
-              <button class="btn sm ghost" style="margin-left:auto" id="btnAddExp" ${!this.objects.length ? 'disabled' : ''}>+ Verwachting</button>
+              <button class="btn sm ghost" style="margin-left:auto" id="btnAddExp" ${!this.objects.length ? 'disabled' : ''}>+ Check</button>
             </div>
             <div class="section-body">
-              ${this.expectations.map((ex, idx) => this.renderExpectationEditor(ex, idx, ots)).join('') || '<div class="empty">Optioneel: voeg verwachte uitkomsten toe voor groen/rood testresultaat.</div>'}
-              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-                <button class="btn ok" id="btnRunTest" ${!this.objects.length ? 'disabled' : ''}>▶ Start sessie &amp; draai checks</button>
-                <button class="btn ghost" id="btnStartOnly" ${!this.objects.length ? 'disabled' : ''}>Start lege lazy sessie</button>
-              </div>
+              ${this.expectations.map((ex, idx) => this.renderExpectationEditor(ex, idx, ots)).join('') || '<div class="empty" style="padding:10px">Optioneel: voeg verwachte uitkomsten toe voor groen/rood testresultaat.</div>'}
             </div>
           </div>
         </div>
 
-        <!-- RECHTS: LIVE MERLIN SESSION & ON-DEMAND DEBUG INSPECTOR -->
+        <!-- RECHTS: RESULTATEN & LIVE LAZY INSPECTOR -->
         <div>
+          ${this.suiteRunResult ? this.renderSuiteResultsCard() : ''}
+
           <div class="section-card">
             <div class="section-head">
               <span class="badge ${this.activeSessionId ? 'ok' : ''}">Live MerlinSession</span>
-              <h3>${this.activeSessionId ? esc(this.activeSessionId) : 'Geen actieve sessie'}</h3>
-              ${this.activeSessionId ? '<button class="btn sm ghost" style="margin-left:auto" id="btnCheckConsistency">Check consistentie</button><button class="btn sm ghost" id="btnDisposeSession">Sluit sessie</button>' : ''}
+              <h3>${this.activeSessionId ? esc(this.activeSessionLabel || this.activeSessionId) : 'Klaar om te draaien'}</h3>
+              ${this.activeSessionId ? '<button class="btn sm ghost" style="margin-left:auto" id="btnCheckConsistency">Consistentie</button><button class="btn sm ghost" id="btnDisposeSession">Sluit</button>' : ''}
             </div>
             <div class="section-body">
-              ${this.renderLiveSessionPanel()}
+              ${this.renderLiveSessionPanel(isBatchMode)}
             </div>
           </div>
         </div>
       </div>
     `;
 
-    this.bindEvents(ots, fts);
+    this.bindEvents(ots, fts, allRgs, allPsets);
+  }
+
+  renderRuleGroupPicker(allRgs) {
+    const byId = new Map(allRgs.map(r => [r.id, r]));
+    const selectedChips = this.selectedRuleContextIds.map(id => {
+      const node = byId.get(id);
+      const label = node?.presentation || id;
+      const inWasm = this.client.mode !== 'wasm' || this.wasmRgs.has(id);
+      return `
+        <span class="chip ${inWasm ? '' : 'unsupported'}" title="${esc(id)}">
+          ${this.client.mode === 'wasm' && inWasm ? '⚡ ' : ''}${esc(label)}
+          <button class="chip-x" data-remove-rg="${esc(id)}" title="Verwijder regelgroep">✕</button>
+        </span>`;
+    }).join('');
+
+    let popoverHtml = '';
+    if (this.rgPickerOpen) {
+      const q = this.rgPickerQuery.trim().toLowerCase();
+      const filtered = allRgs.filter(r => !q || (r.presentation || '').toLowerCase().includes(q) || (r.locatie?.model || '').toLowerCase().includes(q));
+      const inWasmList = filtered.filter(r => this.wasmRgs.has(r.id));
+      const otherList = filtered.filter(r => !this.wasmRgs.has(r.id));
+
+      const renderItem = (r, supported) => {
+        const on = this.selectedRuleContextIds.includes(r.id);
+        const mod = r.locatie?.model ? r.locatie.model.split('.').slice(-1)[0] : '';
+        return `
+          <button class="picker-item ${on ? 'selected' : ''} ${!supported && this.client.mode === 'wasm' ? 'dimmed' : ''}" data-toggle-rg="${esc(r.id)}">
+            <span class="picker-check">${on ? '✓' : ''}</span>
+            <span>${supported ? '⚡ ' : ''}${esc(r.presentation)}</span>
+            <span class="picker-item-sub">${esc(mod)}${!supported && this.client.mode === 'wasm' ? ' · niet in WASM' : ''}</span>
+          </button>`;
+      };
+
+      popoverHtml = `
+        <div class="picker-popover">
+          <div class="picker-head">
+            <input type="search" id="inpRgSearch" value="${esc(this.rgPickerQuery)}" placeholder="Zoek regelgroep…">
+            ${this.selectedRuleContextIds.length ? '<button class="btn sm ghost" id="btnClearRgs">Wis</button>' : ''}
+            <button class="btn sm ghost" id="btnCloseRgPicker">Klaar</button>
+          </div>
+          <div class="picker-list">
+            ${inWasmList.length ? `
+              <div class="picker-group-label">⚡ Beschikbaar in geladen WASM (${inWasmList.length})</div>
+              ${inWasmList.map(r => renderItem(r, true)).join('')}
+            ` : ''}
+            ${otherList.length ? `
+              <div class="picker-group-label">Overige regelgroepen in SMI (${otherList.length})</div>
+              ${otherList.slice(0, 40).map(r => renderItem(r, false)).join('')}
+            ` : ''}
+            ${!inWasmList.length && !otherList.length ? '<div class="empty" style="padding:12px">Geen regelgroepen gevonden.</div>' : ''}
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div class="chip-picker">
+        <div class="chip-list">
+          ${selectedChips || '<span style="font-size:12px;color:var(--muted)">Geen regelgroep gekozen</span>'}
+          <button class="chip-add-btn" id="btnToggleRgPicker">${this.rgPickerOpen ? 'Sluiten' : '+ Regelgroep'}</button>
+        </div>
+        ${popoverHtml}
+      </div>`;
+  }
+
+  renderParamSetPicker(allPsets) {
+    const byId = new Map(allPsets.map(p => [p.id, p]));
+    const selectedChips = this.selectedParamSetIds.map(id => {
+      const node = byId.get(id);
+      const label = node?.presentation || id;
+      const inWasm = this.client.mode !== 'wasm' || this.wasmPsets.has(id);
+      return `
+        <span class="chip ${inWasm ? '' : 'unsupported'}" title="${esc(id)}">
+          ${this.client.mode === 'wasm' && inWasm ? '⚡ ' : ''}${esc(label)}
+          <button class="chip-x" data-remove-ps="${esc(id)}" title="Verwijder parameterset">✕</button>
+        </span>`;
+    }).join('');
+
+    let popoverHtml = '';
+    if (this.psPickerOpen) {
+      const inWasmList = allPsets.filter(p => this.wasmPsets.has(p.id));
+      const otherList = allPsets.filter(p => !this.wasmPsets.has(p.id));
+      const renderItem = (p, supported) => {
+        const on = this.selectedParamSetIds.includes(p.id);
+        return `
+          <button class="picker-item ${on ? 'selected' : ''} ${!supported && this.client.mode === 'wasm' ? 'dimmed' : ''}" data-toggle-ps="${esc(p.id)}">
+            <span class="picker-check">${on ? '✓' : ''}</span>
+            <span>${supported ? '⚡ ' : ''}${esc(p.presentation)}</span>
+            <span class="picker-item-sub">${!supported && this.client.mode === 'wasm' ? 'niet in WASM' : ''}</span>
+          </button>`;
+      };
+      popoverHtml = `
+        <div class="picker-popover">
+          <div class="picker-head">
+            <span style="font-size:12px;font-weight:650;color:var(--muted);flex:1">Parametersets</span>
+            <button class="btn sm ghost" id="btnClosePsPicker">Klaar</button>
+          </div>
+          <div class="picker-list">
+            ${inWasmList.map(p => renderItem(p, true)).join('')}
+            ${otherList.map(p => renderItem(p, false)).join('')}
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div class="chip-picker">
+        <div class="chip-list">
+          ${selectedChips || '<span style="font-size:12px;color:var(--muted)">Geen parameterset</span>'}
+          <button class="chip-add-btn" id="btnTogglePsPicker">${this.psPickerOpen ? 'Sluiten' : '+ Parameterset'}</button>
+        </div>
+        ${popoverHtml}
+      </div>`;
+  }
+
+  renderSuiteResultsCard() {
+    const s = this.suiteRunResult;
+    const allOk = s.passedCases === s.totalCases;
+    return `
+      <div class="section-card">
+        <div class="section-head">
+          <span class="badge ${allOk ? 'ok' : 'err'}">TestSet Resultaat</span>
+          <h3>${esc(s.testSetName)}</h3>
+          <span style="margin-left:auto;font-size:11.5px;color:var(--muted)">${s.durationMs} ms · ${esc(s.engine)}</span>
+        </div>
+        <div class="section-body">
+          <div class="suite-summary ${allOk ? 'pass' : 'fail'}">
+            <span class="badge ${allOk ? 'ok' : 'err'}">
+              ${allOk ? '✓' : '✕'} ${s.passedCases}/${s.totalCases} gevallen geslaagd
+            </span>
+            <span style="font-size:12.5px;font-weight:600">${s.passedAssertions}/${s.totalAssertions} assertions OK</span>
+          </div>
+          ${s.cases.map(c => `
+            <div class="suite-case-row">
+              <span class="badge ${c.passed ? 'ok' : 'err'}">${c.passed ? 'PASS' : 'FAIL'}</span>
+              <span class="suite-case-title">${esc(c.name)}</span>
+              <span style="font-size:11.5px;color:var(--muted)">${c.okCount}/${c.totCount} · ${c.durationMs} ms</span>
+              <button class="btn sm ghost" data-inspect-suite-case="${esc(s.testSetId)}|${esc(c.id)}">Inspecteer live</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
   }
 
   renderObjectEditor(o, idx, ots) {
-    const ot = ots.find(x => x.id === o.type) || ots[0];
+    const ot = ots.find(x => x.id === o.type) || this.getAllObjectTypes().find(x => x.id === o.type) || ots[0];
     const otAttrs = (ot?.elem || []).filter(e => e.concept === 'Attribuut');
     const otFeats = (ot?.elem || []).filter(e => e.concept === 'Kenmerk');
 
     return `
       <div class="obj-card">
         <div class="obj-card-head">
-          <input type="text" value="${esc(o.id)}" data-obj-id="${idx}" style="width:82px;padding:4px 7px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);font-family:var(--mono);font-size:12px">
+          <input type="text" value="${esc(o.id)}" data-obj-id="${idx}" style="width:86px;padding:4px 7px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);font-family:var(--mono);font-size:12px">
           <select data-obj-type="${idx}" style="flex:1;padding:4px 7px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);font-size:12px">
             ${ots.map(t => `<option value="${esc(t.id)}" ${t.id === o.type ? 'selected' : ''}>${esc(t.presentation)} (${esc(t._model.presentation)})</option>`).join('')}
           </select>
@@ -783,7 +1320,7 @@ export class TestRunnerUI {
   }
 
   renderFactEditor(f, idx, fts) {
-    const ft = fts.find(x => x.id === f.type) || fts[0];
+    const ft = fts.find(x => x.id === f.type) || this.getAllFeitTypes().find(x => x.id === f.type) || fts[0];
     const roles = ft?.rollen || [];
     return `
       <div class="obj-card">
@@ -839,12 +1376,17 @@ export class TestRunnerUI {
     `;
   }
 
-  renderLiveSessionPanel() {
+  renderLiveSessionPanel(isBatchMode) {
     if (!this.activeSessionId) {
+      if (this.suiteRunResult) {
+        return `<div class="empty" style="padding:14px">Klik hierboven bij een TestGeval op <strong>Inspecteer live</strong> om een levende lazy <code>MerlinSession</code> voor dat geval te openen.</div>`;
+      }
       return `
         <div class="empty">
-          Kies bovenaan een van de 3 <strong>WASM-scenario's</strong> en klik op <strong>Start sessie &amp; draai checks</strong> om een levende <code>MerlinSession</code> in TeaVM WASM op te bouwen.<br><br>
-          Daarna kun je hier objecten (inclusief door regels gecreëerde objecten!), attributen én <strong>rollen/relaties</strong> interactief aanklikken om door de live objectgraaf te wandelen (ADR-07).
+          Kies bovenaan een <strong>TestSet</strong> of <strong>WASM-demo</strong> en klik op <strong>▶ Run</strong>.<br><br>
+          ${isBatchMode
+            ? 'In TestSet-modus worden alle testgevallen direct achter elkaar gedraaid en kun je elk geval daarna live inspecteren.'
+            : 'Na het starten kun je hier objecten (incl. door regels gecreëerde objecten), attributen en rollen interactief inspecteren en lazy evalueren.'}
         </div>`;
     }
 
@@ -895,7 +1437,7 @@ export class TestRunnerUI {
     const objListHtml = `
       <div style="margin-bottom:10px">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px">
-          Live objecten in MUniverse (${inputObjs.length} input · ${createdObjs.length} door regels gecreëerd)
+          Live objecten in MUniverse (${inputObjs.length} input · ${createdObjs.length} gecreëerd)
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${inputObjs.map(renderObjPill).join('')}
@@ -931,7 +1473,7 @@ export class TestRunnerUI {
         </div>
 
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin:10px 0 5px">
-          Attributen &amp; Kenmerken (klik Evalueer voor lazy evaluatie)
+          Attributen &amp; Kenmerken
         </div>
         ${attrEntries.map(([k, info]) => {
           const aNode = this.index.resolveRef(k)?.node;
@@ -945,7 +1487,7 @@ export class TestRunnerUI {
                 ${info.note ? `<div style="font-size:10.5px;color:var(--muted);margin-top:2px">${esc(info.note)}</div>` : ''}
               </div>
               <div style="display:flex;align-items:center;gap:6px">
-                <span class="live-prop-val">${hasVal ? esc(info.value) : '— (niet geëvalueerd)'}</span>
+                <span class="live-prop-val">${hasVal ? esc(info.value) : '—'}</span>
                 ${!hasVal ? `<button class="btn sm ghost" data-eval-attr="${esc(d.objectId)}|${esc(k)}">Evalueer</button>` : ''}
               </div>
             </div>`;
@@ -960,7 +1502,7 @@ export class TestRunnerUI {
                 <span class="badge" style="margin-left:4px">${esc(info.state)}</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px">
-                <span class="live-prop-val">${isEval ? esc(info.value) : '— (niet geëvalueerd)'}</span>
+                <span class="live-prop-val">${isEval ? esc(info.value) : '—'}</span>
                 ${!isEval ? `<button class="btn sm ghost" data-eval-feat="${esc(d.objectId)}|${esc(k)}">Evalueer</button>` : ''}
               </div>
             </div>`;
@@ -968,7 +1510,7 @@ export class TestRunnerUI {
 
         ${roleEntries.length ? `
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin:12px 0 5px">
-            Rollen &amp; Relaties (klik op een doelobject om de rol live te volgen)
+            Rollen &amp; Relaties
           </div>
           ${roleEntries.map(r => `
             <div class="role-card">
@@ -1002,7 +1544,7 @@ export class TestRunnerUI {
     const factsHtml = this.sessionFacts.length ? `
       <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
         <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">
-          Alle live Feiten in sessie (${this.sessionFacts.length})
+          Alle live Feiten (${this.sessionFacts.length})
         </div>
         ${this.sessionFacts.map(f => `
           <div class="fact-row ${f.origin === 'created' ? 'created' : ''}">
@@ -1043,29 +1585,79 @@ export class TestRunnerUI {
     `;
   }
 
+  // ---------- Event Binding ----------
+
   bindEvents(ots, fts) {
+    // Primary toolbar
+    this.el.querySelector('#selRunnerSource')?.addEventListener('change', e => {
+      const val = e.target.value;
+      if (val.startsWith('ts:')) {
+        this.selectTestSet(val.slice(3), { caseId: '__all__', autoRun: false });
+      } else if (val.startsWith('preset:')) {
+        this.applyPreset(val.slice(7), { autoRun: false });
+      }
+    });
+
+    this.el.querySelector('#selRunnerCase')?.addEventListener('change', e => {
+      if (!this.selectedTestSetId) return;
+      this.selectTestSet(this.selectedTestSetId, { caseId: e.target.value, autoRun: false });
+    });
+
+    this.el.querySelector('#btnRunNow')?.addEventListener('click', () => this.runCurrentSelection());
+    this.el.querySelector('#btnStartLazy')?.addEventListener('click', () => this.startSession({ runChecks: false }));
+    this.el.querySelector('#btnToggleWasmSettings')?.addEventListener('click', () => {
+      this.showWasmSettings = !this.showWasmSettings;
+      this.render();
+    });
+    this.el.querySelector('#chkShowAllTestSets')?.addEventListener('change', e => {
+      this.showAllTestSets = e.target.checked;
+      this.render();
+    });
+    this.el.querySelector('#btnSwitchMockAndRun')?.addEventListener('click', () => this.handleSwitchToMock({ autoRun: true }));
+
+    // WASM settings drawer
     this.el.querySelector('#wasmJsInput')?.addEventListener('input', e => { this.wasmJsUrl = e.target.value; });
     this.el.querySelector('#wasmBinInput')?.addEventListener('input', e => { this.wasmBinUrl = e.target.value; });
     this.el.querySelector('#btnLoadWasm')?.addEventListener('click', () => this.handleLoadWasmClick());
     this.el.querySelector('#btnUseMock')?.addEventListener('click', () => this.handleSwitchToMock());
     this.el.querySelector('#btnCaps')?.addEventListener('click', async () => {
       const caps = await this.client.getCapabilities();
-      this.onToast(`Engine: ${caps.engine} (${(caps.objectTypes || []).length} objecttypes, ${(caps.factTypes || []).length} feittypen)`);
+      this.onToast(`Engine: ${caps.engine} (${(caps.regelgroepen || []).length} regelgroepen, ${(caps.objectTypes || []).length} objecttypes, ${(caps.factTypes || []).length} feittypen)`);
     });
 
-    this.el.querySelectorAll('[data-preset]').forEach(btn => {
-      btn.addEventListener('click', () => this.applyPreset(btn.dataset.preset));
-    });
-
+    // Scenario fields
     this.el.querySelector('#inpWorkingDate')?.addEventListener('input', e => { this.workingDate = e.target.value; });
     this.el.querySelector('#chkLazyEval')?.addEventListener('change', e => { this.lazyEval = e.target.checked; });
 
-    this.el.querySelector('#selSmiTestGeval')?.addEventListener('change', e => {
-      if (!e.target.value) return;
-      const [tsId, tgId] = e.target.value.split('|');
-      this.loadTestGevalFromSmi(tsId, tgId);
+    // Rule-group chip picker
+    this.el.querySelector('#btnToggleRgPicker')?.addEventListener('click', () => {
+      this.rgPickerOpen = !this.rgPickerOpen;
+      this.psPickerOpen = false;
+      this.render();
+      if (this.rgPickerOpen) this.el.querySelector('#inpRgSearch')?.focus();
     });
-
+    this.el.querySelector('#btnCloseRgPicker')?.addEventListener('click', () => {
+      this.rgPickerOpen = false;
+      this.render();
+    });
+    this.el.querySelector('#btnClearRgs')?.addEventListener('click', () => {
+      this.selectedRuleContextIds = [];
+      this.render();
+    });
+    this.el.querySelector('#inpRgSearch')?.addEventListener('input', e => {
+      const pos = e.target.selectionStart;
+      this.rgPickerQuery = e.target.value;
+      this.render();
+      const inp = this.el.querySelector('#inpRgSearch');
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    });
+    this.el.querySelectorAll('[data-remove-rg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.removeRg;
+        this.selectedRuleContextIds = this.selectedRuleContextIds.filter(x => x !== id);
+        this.render();
+      });
+    });
     this.el.querySelectorAll('[data-toggle-rg]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.toggleRg;
@@ -1075,9 +1667,28 @@ export class TestRunnerUI {
           this.selectedRuleContextIds.push(id);
         }
         this.render();
+        const inp = this.el.querySelector('#inpRgSearch');
+        if (inp) inp.focus();
       });
     });
 
+    // ParameterSet chip picker
+    this.el.querySelector('#btnTogglePsPicker')?.addEventListener('click', () => {
+      this.psPickerOpen = !this.psPickerOpen;
+      this.rgPickerOpen = false;
+      this.render();
+    });
+    this.el.querySelector('#btnClosePsPicker')?.addEventListener('click', () => {
+      this.psPickerOpen = false;
+      this.render();
+    });
+    this.el.querySelectorAll('[data-remove-ps]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.removePs;
+        this.selectedParamSetIds = this.selectedParamSetIds.filter(x => x !== id);
+        this.render();
+      });
+    });
     this.el.querySelectorAll('[data-toggle-ps]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.togglePs;
@@ -1090,6 +1701,15 @@ export class TestRunnerUI {
       });
     });
 
+    // Suite batch inspect buttons
+    this.el.querySelectorAll('[data-inspect-suite-case]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [tsId, tgId] = btn.dataset.inspectSuiteCase.split('|');
+        this.inspectSuiteCaseLive(tsId, tgId);
+      });
+    });
+
+    // Objects editor
     this.el.querySelector('#btnAddObject')?.addEventListener('click', () => {
       const firstOt = ots[0];
       if (!firstOt) return;
@@ -1103,7 +1723,6 @@ export class TestRunnerUI {
       });
       this.render();
     });
-
     this.el.querySelectorAll('[data-obj-id]').forEach(inp => {
       inp.addEventListener('change', () => {
         const idx = Number(inp.dataset.objId);
@@ -1111,7 +1730,6 @@ export class TestRunnerUI {
         this.render();
       });
     });
-
     this.el.querySelectorAll('[data-obj-type]').forEach(sel => {
       sel.addEventListener('change', () => {
         const idx = Number(sel.dataset.objType);
@@ -1123,14 +1741,12 @@ export class TestRunnerUI {
         this.render();
       });
     });
-
     this.el.querySelectorAll('[data-del-obj]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.objects.splice(Number(btn.dataset.delObj), 1);
         this.render();
       });
     });
-
     this.el.querySelectorAll('[data-add-attr]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.addAttr);
@@ -1143,7 +1759,6 @@ export class TestRunnerUI {
         this.render();
       });
     });
-
     this.el.querySelectorAll('[data-add-feat]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.addFeat);
@@ -1154,7 +1769,6 @@ export class TestRunnerUI {
         this.render();
       });
     });
-
     this.el.querySelectorAll('[data-attr-key]').forEach(sel => {
       sel.addEventListener('change', () => {
         const [oi, ai] = sel.dataset.attrKey.split('|').map(Number);
@@ -1174,7 +1788,6 @@ export class TestRunnerUI {
         this.render();
       });
     });
-
     this.el.querySelectorAll('[data-feat-key]').forEach(sel => {
       sel.addEventListener('change', () => {
         const [oi, fi] = sel.dataset.featKey.split('|').map(Number);
@@ -1195,6 +1808,7 @@ export class TestRunnerUI {
       });
     });
 
+    // Facts editor
     this.el.querySelector('#btnAddFact')?.addEventListener('click', () => {
       if (!fts.length) return;
       this.facts.push({ type: fts[0].id, roles: {} });
@@ -1220,6 +1834,7 @@ export class TestRunnerUI {
       });
     });
 
+    // Expectations editor
     this.el.querySelector('#btnAddExp')?.addEventListener('click', () => {
       const obj = this.objects[0];
       if (!obj) return;
@@ -1275,8 +1890,7 @@ export class TestRunnerUI {
       });
     });
 
-    this.el.querySelector('#btnRunTest')?.addEventListener('click', () => this.startSession({ runChecks: true }));
-    this.el.querySelector('#btnStartOnly')?.addEventListener('click', () => this.startSession({ runChecks: false }));
+    // Live session controls
     this.el.querySelector('#btnCheckConsistency')?.addEventListener('click', () => this.runConsistencyCheck());
     this.el.querySelector('#btnDisposeSession')?.addEventListener('click', async () => {
       await this.disposeActiveSessionSilent();
@@ -1284,7 +1898,6 @@ export class TestRunnerUI {
       this.render();
       this.onToast('Sessie gesloten');
     });
-
     this.el.querySelectorAll('[data-select-live-obj]').forEach(btn => {
       btn.addEventListener('click', () => this.inspectSelectedObject(btn.dataset.selectLiveObj, false));
     });
@@ -1309,7 +1922,6 @@ export class TestRunnerUI {
         this.evalSingleFeature(objId, featKey);
       });
     });
-
     this.el.querySelectorAll('[data-nav]').forEach(btn => {
       btn.addEventListener('click', () => this.onNavigateSmi(btn.dataset.nav));
     });

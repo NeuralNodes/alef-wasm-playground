@@ -10103,11 +10103,11 @@
       },"projectnaam": "abc","componentnaam": "abc","versienummer": "","serviceVersie": "0.0.0","serviceAcroniem": "rsservicemetdatatypemappings","serviceNamespace": "http://abc.example.org","xsdNamespace": "https://service.example.org/Servicemetdatatypemappings","namespacePrefix": "dtms","gebruikKeyValuePair": false,"berichtformaat": "Complex type per berichttype","xsdVersie": "","xsdIsRegisterd": false,"gebruikTimezoneOffsetInUitvoer": false,"mapping": [
         {
           "id": "bb80d516-d527-4202-be30-72c3e2822e5b_services__7434772064316853240","concept": "MappedEnumTypeRef","presentation": "Indicatie","intern": {
-            "id": "null_1632816121198952538","concept": "DomeinType","presentation": "ja of nee","domein": {
+            "id": "null_1632816121202686576","concept": "DomeinType","presentation": "ja of nee","domein": {
               "$ref": "bb80d516-d527-4202-be30-72c3e2822e5b_services__7434772064316853109"
             }
           },"extern": {
-            "$ref": "null_1632816121198952551"
+            "$ref": "null_1632816121202686589"
           },"datatype": {
             "$ref": "bb80d516-d527-4202-be30-72c3e2822e5b_services__7434772064316852985"
           }
@@ -10288,11 +10288,11 @@
       },"projectnaam": "bss","componentnaam": "basis","versienummer": "","serviceVersie": "0.0.0","serviceAcroniem": "rsspeciaaltekenindomeinalef3002","serviceNamespace": "http://alef.example.org/3002","xsdNamespace": "https://service.example.org/Speciaaltekenindomeinalef3002","namespacePrefix": "speciaaltekenindomeinalef3002","gebruikKeyValuePair": false,"berichtformaat": "Complex type per berichttype","xsdVersie": "","xsdIsRegisterd": false,"gebruikTimezoneOffsetInUitvoer": false,"mapping": [
         {
           "id": "bb80d516-d527-4202-be30-72c3e2822e5b_services__1221211956838731034","concept": "MappedEnumTypeRef","presentation": "JN","intern": {
-            "id": "null_1632816121198953647","concept": "DomeinType","presentation": "JaNéé_başìs","domein": {
+            "id": "null_1632816121202687685","concept": "DomeinType","presentation": "JaNéé_başìs","domein": {
               "$ref": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8575887787386984958"
             }
           },"extern": {
-            "$ref": "null_1632816121198953660"
+            "$ref": "null_1632816121202687698"
           },"datatype": {
             "$ref": "bb80d516-d527-4202-be30-72c3e2822e5b_services__1221211956838543248"
           }

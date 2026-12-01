@@ -402,32 +402,45 @@ export class TestRunnerUI {
     return out;
   }
 
+  /** Normalize Dutch decimal comma notation (e.g. "22,5") to dot notation ("22.5") for Merlin WASM */
+  normalizeDecimalValue(v) {
+    if (typeof v === 'string' && /^-?\d+,\d+$/.test(v.trim())) {
+      return v.trim().replace(',', '.');
+    }
+    return v;
+  }
+
   /**
-   * Resolve generated expectation objectId aliases like "Persoon0" or "Roofdier0"
+   * Resolve generated expectation objectId aliases like "Persoon0", "Roofdier0", or "O10"
    * (emitted when TestSpraak references an object by type/index rather than variable name)
    * against the TestGeval's actual input objects.
    */
   resolveExpectationForObjects(ex, objects) {
-    if (!ex || ex.kind === 'objectCount' || (ex.kind === 'consistent' && !ex.objectId)) {
-      return { ...ex };
+    const normEx = ex ? { ...ex, expected: this.normalizeDecimalValue(ex.expected) } : ex;
+    if (!normEx || normEx.kind === 'objectCount' || (normEx.kind === 'consistent' && !normEx.objectId)) {
+      return { ...normEx };
     }
-    if (objects.some(o => o.id === ex.objectId)) {
-      return { ...ex };
+    if (objects.some(o => o.id === normEx.objectId)) {
+      return { ...normEx };
     }
-    const m = /^(.+?)(\d+)$/.exec(ex.objectId || '');
-    if (m && this.index) {
-      const typeName = m[1].toLowerCase();
-      const idx = Number(m[2]);
-      const matches = objects.filter(o => {
-        const otNode = this.index.resolveRef(o.type)?.node;
-        const name = (otNode?.presentation || '').replace(/\s+/g, '').toLowerCase();
-        return name === typeName;
-      });
-      if (matches[idx]) {
-        return { ...ex, objectId: matches[idx].id };
+    if (this.index && normEx.objectId) {
+      // Try greedy prefix first (so "O10" -> type "O1", index 0), then non-greedy fallback
+      for (const re of [/^(.+)(\d+)$/, /^(.+?)(\d+)$/]) {
+        const m = re.exec(normEx.objectId);
+        if (!m) continue;
+        const typeName = m[1].toLowerCase();
+        const idx = Number(m[2]);
+        const matches = objects.filter(o => {
+          const otNode = this.index.resolveRef(o.type)?.node;
+          const name = (otNode?.presentation || '').replace(/\s+/g, '').toLowerCase();
+          return name === typeName;
+        });
+        if (matches[idx]) {
+          return { ...normEx, objectId: matches[idx].id };
+        }
       }
     }
-    return { ...ex };
+    return { ...normEx };
   }
 
   /** Check whether a TestSet can execute cleanly in the currently loaded WASM module */
@@ -552,7 +565,10 @@ export class TestRunnerUI {
     this.objects = (tg.objects || []).map(o => ({
       id: o.id,
       type: o.type,
-      attributes: Object.entries(o.attributes || {}).map(([key, value]) => ({ key, value: String(value ?? '') })),
+      attributes: Object.entries(o.attributes || {}).map(([key, value]) => ({
+        key,
+        value: String(this.normalizeDecimalValue(value ?? '')),
+      })),
       features: Object.entries(o.features || {}).map(([key, value]) => ({ key, value: Boolean(value) })),
     }));
     this.facts = Array.isArray(tg.facts) ? JSON.parse(JSON.stringify(tg.facts)) : [];
@@ -668,12 +684,18 @@ export class TestRunnerUI {
 
     try {
       for (const tg of cases) {
+        const normObjects = (tg.objects || []).map(o => ({
+          ...o,
+          attributes: Object.fromEntries(
+            Object.entries(o.attributes || {}).map(([k, v]) => [k, this.normalizeDecimalValue(v)])
+          ),
+        }));
         const payload = {
           workingDate: tg.workingDate || ts.workingDate || '2025-01-01T00:00:00',
           lazyEval: this.lazyEval,
           ruleContexts: (Array.isArray(tg.ruleContexts) && tg.ruleContexts.length ? tg.ruleContexts : (ts.ruleContexts || [])),
           parameterSets: (Array.isArray(tg.parameterSets) ? tg.parameterSets : (ts.parameterSets || [])),
-          objects: tg.objects || [],
+          objects: normObjects,
           facts: tg.facts || [],
         };
         const exps = (tg.expectations || []).map(ex => this.resolveExpectationForObjects(ex, tg.objects || []));

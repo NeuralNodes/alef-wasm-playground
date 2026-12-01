@@ -2,7 +2,7 @@
 
 Interactieve browser-playground en Proof of Concept voor het **client-side uitvoeren, inspecteren en testen van ALEF / RegelSpraak-modellen in WebAssembly (`wasm-gc`)**, direct gekoppeld aan de **SMI JSON-representatie** (`modelNaarJson`).
 
-> **Geen backend, geen JVM, geen build nodig om de demo te draaien:** een gecompileerde TeaVM `0.17.0` `wasm-gc` bundel (`spa/wasm/merlin.wasm`, 731 KB / 284 KB gzipped met 7 echte ALEF-modellen) en een echte SMI-export (`samples/smi_SMI_ALEF_Testen.json`, 103 rootnodes + 46 `TestSet`s) zijn direct meegeleverd.
+> **Geen backend, geen JVM, geen build nodig om de demo te draaien:** een rechtstreeks door de MPS `merlinWasm`-generator en TeaVM `0.17.0` gecompileerde `wasm-gc` bundel (`spa/wasm/merlin.wasm`, 1,0 MB — **29 regelgroepen, 49 objecttypes, 13 feittypen, 3 parametersets** uit heel `ALEF_Testen`) en de bijbehorende SMI-export (`samples/smi_SMI_ALEF_Testen.json`, 103 rootnodes + 46 `TestSet`s) zijn direct meegeleverd.
 
 ---
 
@@ -36,15 +36,8 @@ Zet in GitHub onder **Settings → Pages** de source op **`Deploy from a branch`
 ### 2. Unit-Test & Lazy Debug Runner (`Unit-Test & Debug Runner`-tab)
 Draait de echte **Merlin Java-rekenengine** gecompileerd naar **TeaVM `wasm-gc`** in een geïsoleerde **Web Worker** — volledig op basis van **SMI-keys** (zonder SOAP/REST/Jackson/Jakarta):
 
-- **MPS-gegenereerde `TestSet`s direct uitvoeren:** laad bijv. `WerkdagenTest` (uit `samples/smi_SMI_ALEF_Testen.json`) en draai de unit-tests live in de browser.
-- **7 ingebouwde WASM-scenario's** die de volledige breedte van tijdloze ALEF/Merlin-constructies bewijzen:
-  1. **Werkdagen & Dagsoorten** (`RegelsMetDagsoorten`) — datumrekenen, dagsoorten (`werkdag`, `feestdag`, `Bevrijdingsdag`), parametersets & consistentieregels.
-  2. **Meervoudige objecten, rollen & `ObjectCreatie`** (`TestModel 1` — `Persoon` ↔ `Reis`) — bidirectionele `MFactType`-rollen, `MCreationRule` en enumeraties (`StringToEnumReader`).
-  3. **Geneste objectcreatie & aggregaties** (`TestModel 2`) — ketens van gecreëerde objecten en rollen volgen in de live inspector.
-  4. **Consistentiecontrole** (`Huis`) — `MConsistencyRule` en live `getViolations()`.
-  5. **Kenmerken & tellingen** (`SamengesteldeCondities`) — `MKenmerkKey` en `Count`-expressies.
-  6. **Beslistabellen** (`Beslistabellen_Test.ALEF2112`) — `beslistabelspraak` uitvoering.
-  7. **Verdelingsregels** (`VerdelingMeerdereSnoeppotten`) — `MDistributionRule` en `Verdeling`.
+- **MPS-gegenereerde `TestSet`s direct met één klik uitvoeren:** kies een van de **40+ live in WASM draaibare `TestSet`s** uit `samples/smi_SMI_ALEF_Testen.json` (zoals `WerkdagenTest`, `Basis`, `Elfproef`, `Kassabon`, `SamengesteldeCondities`, `Huis`, `TestRegels 1`, `NumsMetEenheid`, `eenhedentest`, `Rekenjaar`, `IsGelijkNumeriekV1/V2`, enz.) en klik op **▶ Run**.
+- **Ingebouwde WASM-demo-scenario's** (`Werkdagen`, `TestRegels 1`, `TestRegels 2`, `Huis`, `SamengesteldeCondities`) om direct multi-objectrelaties, objectcreatie, enums, kenmerken, dagsoorten en consistentieregels te inspecteren.
 - **Live Lazy Debug Inspector:** inspecteer per object welke attributen `input`, `created`, `not_evaluated` of `evaluated` zijn, en evalueer afzonderlijke attributen, kenmerken of rollen *on-demand* zonder het hele universum door te rekenen.
 - **WASM Protocol Inspector:** bekijk rechts elke JSON-request, response en uitvoertijd (typisch `< 1–5 ms` per call) in real time.
 
@@ -85,7 +78,7 @@ Draait de echte **Merlin Java-rekenengine** gecompileerd naar **TeaVM `wasm-gc`*
 | `index.html` | Redirect naar `./spa/` voor directe GitHub Pages-hosting |
 | `serve.py` | Zero-dependency Python HTTP-server met `application/wasm` MIME-type, COOP/COEP-headers en `Cache-Control: no-store` |
 | `spa/` | Vanilla JS/HTML/CSS 3-pane SPA (`smi-index.js`, `smi-renderer.js`, `merlin-client.js`, `merlin-worker.js`, `test-runner-ui.js`, `app.js`) |
-| `spa/wasm/` | Kant-en-klare gecompileerde TeaVM `0.17.0` `wasm-gc` demo-bundel (`merlin.wasm` + `merlin.wasm-runtime.js`) |
+| `spa/wasm/` | Kant-en-klare door MPS (`merlinWasm`) + TeaVM `0.17.0` gecompileerde `wasm-gc` bundel voor heel `SMI_ALEF_Testen` (`merlin.wasm` 1,0 MB + `merlin.wasm-runtime.js`) |
 | `samples/` | Echte MPS `modelNaarJson` SMI-export (`smi_SMI_ALEF_Testen.json`) met 103 rootnodes en 46 `TestSet`s |
 | `poc-merlin-wasm/` | Standalone Maven + TeaVM `0.17.0` PoC-project waarmee de 7-modellen demo-`.wasm` is gebouwd |
 

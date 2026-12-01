@@ -10103,11 +10103,11 @@
       },"projectnaam": "abc","componentnaam": "abc","versienummer": "","serviceVersie": "0.0.0","serviceAcroniem": "rsservicemetdatatypemappings","serviceNamespace": "http://abc.example.org","xsdNamespace": "https://service.example.org/Servicemetdatatypemappings","namespacePrefix": "dtms","gebruikKeyValuePair": false,"berichtformaat": "Complex type per berichttype","xsdVersie": "","xsdIsRegisterd": false,"gebruikTimezoneOffsetInUitvoer": false,"mapping": [
         {
           "id": "bb80d516-d527-4202-be30-72c3e2822e5b_services__7434772064316853240","concept": "MappedEnumTypeRef","presentation": "Indicatie","intern": {
-            "id": "null_1632816121202686576","concept": "DomeinType","presentation": "ja of nee","domein": {
+            "id": "null_1632816121204013389","concept": "DomeinType","presentation": "ja of nee","domein": {
               "$ref": "bb80d516-d527-4202-be30-72c3e2822e5b_services__7434772064316853109"
             }
           },"extern": {
-            "$ref": "null_1632816121202686589"
+            "$ref": "null_1632816121204013402"
           },"datatype": {
             "$ref": "bb80d516-d527-4202-be30-72c3e2822e5b_services__7434772064316852985"
           }
@@ -10288,11 +10288,11 @@
       },"projectnaam": "bss","componentnaam": "basis","versienummer": "","serviceVersie": "0.0.0","serviceAcroniem": "rsspeciaaltekenindomeinalef3002","serviceNamespace": "http://alef.example.org/3002","xsdNamespace": "https://service.example.org/Speciaaltekenindomeinalef3002","namespacePrefix": "speciaaltekenindomeinalef3002","gebruikKeyValuePair": false,"berichtformaat": "Complex type per berichttype","xsdVersie": "","xsdIsRegisterd": false,"gebruikTimezoneOffsetInUitvoer": false,"mapping": [
         {
           "id": "bb80d516-d527-4202-be30-72c3e2822e5b_services__1221211956838731034","concept": "MappedEnumTypeRef","presentation": "JN","intern": {
-            "id": "null_1632816121202687685","concept": "DomeinType","presentation": "JaNéé_başìs","domein": {
+            "id": "null_1632816121204014498","concept": "DomeinType","presentation": "JaNéé_başìs","domein": {
               "$ref": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8575887787386984958"
             }
           },"extern": {
-            "$ref": "null_1632816121202687698"
+            "$ref": "null_1632816121204014511"
           },"datatype": {
             "$ref": "bb80d516-d527-4202-be30-72c3e2822e5b_services__1221211956838543248"
           }
@@ -10668,10 +10668,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"metatags": [],"name": "ALEF-1070","workingDate": "2000-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683711"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8637597372816345214","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2000-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683711"
           ],"parameterSets": [],"objects": [
             {
               "id": "donald","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5308915033918683372","attributes": {},"features": {}
@@ -10694,6 +10698,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8637597372818268218","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2000-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683711"
           ],"parameterSets": [],"objects": [
             {
               "id": "donald","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5308915033918683372","attributes": {},"features": {}
@@ -10720,11 +10726,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"metatags": [],"name": "Basis","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__6421988976355786649","concept": "TestGeval","presentation": "TestO1","name": "TestO1","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "o11","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6421988976355756680","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6421988976355766481": "43"
@@ -10742,7 +10748,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__859706764467988694","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "o11","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6421988976355756680","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6421988976355766481": "142"
@@ -10760,7 +10766,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__2763100541772354161","concept": "TestGeval","presentation": "101","name": "101","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "o21","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__2763100541772354276","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__2763100541772354298": "123"
@@ -10775,7 +10781,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8575887787386982430","concept": "TestGeval","presentation": "102","name": "102","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "o31","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8575887787386981410","attributes": {},"features": {}
             }
@@ -10791,7 +10797,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__3301494689774217766","concept": "TestGeval","presentation": "104","name": "104","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "x2","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8575887787386981410","attributes": {},"features": {}
             }
@@ -10814,11 +10820,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "DomeinBasis","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__7428846873045547289"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__983091463970386813","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__7428846873045547289"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "oknokobject1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__7428846873045547303","attributes": {},"features": {}
             }
@@ -10844,11 +10850,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "DomeinBasis2","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__7042678398334204794"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__7042678398334205059","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__7042678398334204794"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "resultaten1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__7042678398334203069","attributes": {},"features": {}
             }
@@ -10871,10 +10877,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Datum-Tijd"
       },"name": "Eerder dan en Leeg - DT","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927752"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936773897","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927752"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -10899,6 +10909,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936773910","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927752"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -10923,6 +10935,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936773922","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927752"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -10951,11 +10965,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Elfproef","workingDate": "2020-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8423714540531386346","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "test","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390265","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390283": "780002982"
@@ -10970,7 +10984,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8423714540531394664","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "test","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390265","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390283": "-780002982"
@@ -10985,7 +10999,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1843359463917822458","concept": "TestGeval","presentation": "003","name": "003","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "test","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390265","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390283": "528"
@@ -11000,7 +11014,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8423714540535692451","concept": "TestGeval","presentation": "004","name": "004","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "test","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390265","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390362": "0"
@@ -11015,7 +11029,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8423714540535701743","concept": "TestGeval","presentation": "005","name": "005","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "test","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390265","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390362": "971723"
@@ -11030,7 +11044,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1689721971418710601","concept": "TestGeval","presentation": "006","name": "006","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__8423714540531390478"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "test","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8423714540531390265","attributes": {},"features": {}
             }
@@ -11052,13 +11066,13 @@
         "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__9036237103421385446",
         "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__2451177311546257571",
         "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__4887577146289037910"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__9036237103421385571","concept": "TestGeval","presentation": "TestAlleDagsoortConsistenties","name": "TestAlleDagsoortConsistenties","workingDate": "2021-01-01T00:00:00","ruleContexts": [
             "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__9036237103421385446",
             "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__2451177311546257571",
             "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__4887577146289037910"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "anders werkt de test niet","type": "350bf7da-ab64-40a3-b9ed-f38e959ed398_ALEF_Testen.dagsoortdefinities__565858067633633057","attributes": {},"features": {}
             }
@@ -11071,10 +11085,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Rekenen"
       },"name": "Gedeeld door en Leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901917815"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936722127","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901917815"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11099,6 +11117,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936722152","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901917815"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11123,6 +11143,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936722164","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901917815"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11149,10 +11171,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Datum-Tijd"
       },"name": "Gelijk en Leeg - DT","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927784"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936777881","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927784"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11177,6 +11203,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936777894","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927784"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11201,6 +11229,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936777906","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927784"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11229,10 +11259,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Numeriek"
       },"name": "Gelijk en Leeg - N","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919877"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936759608","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919877"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11257,6 +11291,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936759621","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919877"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11281,6 +11317,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936759633","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919877"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11305,6 +11343,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936759645","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919877"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11331,10 +11371,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Numeriek"
       },"name": "Groter dan en Leeg - N","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919843"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936758188","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919843"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11359,6 +11403,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936758201","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919843"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11383,6 +11429,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936758213","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919843"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11407,6 +11455,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936758225","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919843"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -11433,11 +11483,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Huis","workingDate": "2021-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5456517146936294913"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__5456517146936295909","concept": "TestGeval","presentation": "Schuurtje is geen huis","name": "Schuurtje is geen huis","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5456517146936294913"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "Schuurtje","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5456517146936293378","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5456517146936293566": "1","0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5456517146936293408": "10"
@@ -11452,7 +11502,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__5686564403536738298","concept": "TestGeval","presentation": "Wel een huis","name": "Wel een huis","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5456517146936294913"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "Huisje","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5456517146936293378","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5456517146936293566": "2","0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5456517146936293408": "45"
@@ -11467,10 +11517,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "IsGelijkNumeriekV1 - TS007","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182672299","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11486,6 +11540,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552620351","concept": "TestGeval","presentation": "003","name": "003","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11501,6 +11557,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552621303","concept": "TestGeval","presentation": "004","name": "004","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11516,6 +11574,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552622397","concept": "TestGeval","presentation": "005","name": "005","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11531,6 +11591,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552622404","concept": "TestGeval","presentation": "006","name": "006","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11546,6 +11608,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552622411","concept": "TestGeval","presentation": "007","name": "007","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11561,6 +11625,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552626837","concept": "TestGeval","presentation": "008","name": "008","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {},"features": {}
@@ -11574,6 +11640,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182661130","concept": "TestGeval","presentation": "009","name": "009","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11589,6 +11657,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552626844","concept": "TestGeval","presentation": "010","name": "010","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11604,6 +11674,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__507091563552626851","concept": "TestGeval","presentation": "011","name": "011","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__507091563552614323"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11623,10 +11695,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "IsGelijkNumeriekV2 - TS008","workingDate": "2019-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643562","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11642,6 +11718,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182668278","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11657,6 +11735,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643569","concept": "TestGeval","presentation": "003","name": "003","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11672,6 +11752,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643576","concept": "TestGeval","presentation": "004","name": "004","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11687,6 +11769,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643583","concept": "TestGeval","presentation": "005","name": "005","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11702,6 +11786,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643590","concept": "TestGeval","presentation": "006","name": "006","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11717,6 +11803,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643597","concept": "TestGeval","presentation": "007","name": "007","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11732,6 +11820,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643604","concept": "TestGeval","presentation": "008","name": "008","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {},"features": {}
@@ -11745,6 +11835,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643609","concept": "TestGeval","presentation": "009","name": "009","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11760,6 +11852,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182663164","concept": "TestGeval","presentation": "010","name": "010","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11775,6 +11869,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182643616","concept": "TestGeval","presentation": "011","name": "011","workingDate": "2019-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4821096298191227822"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11794,10 +11890,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "IsGroterOfGelijkNumeriek - TS009","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678173","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11813,6 +11913,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__128547567700197329","concept": "TestGeval","presentation": "002a","name": "002a","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11828,6 +11930,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678180","concept": "TestGeval","presentation": "002b","name": "002b","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11843,6 +11947,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678187","concept": "TestGeval","presentation": "003","name": "003","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11858,6 +11964,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678194","concept": "TestGeval","presentation": "004","name": "004","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11873,6 +11981,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678201","concept": "TestGeval","presentation": "005","name": "005","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11888,6 +11998,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678208","concept": "TestGeval","presentation": "006","name": "006","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11903,6 +12015,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678215","concept": "TestGeval","presentation": "007","name": "007","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11918,6 +12032,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678222","concept": "TestGeval","presentation": "008","name": "008","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {},"features": {}
@@ -11931,6 +12047,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678227","concept": "TestGeval","presentation": "009","name": "009","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11946,6 +12064,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678234","concept": "TestGeval","presentation": "010","name": "010","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11961,6 +12081,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1491401345182678241","concept": "TestGeval","presentation": "011","name": "011","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1491401345182677921"
           ],"parameterSets": [],"objects": [
             {
               "id": "order1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039623849","attributes": {
@@ -11980,11 +12102,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Kassabon","workingDate": "2021-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1518647970495393365"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1518647970496073722","concept": "TestGeval","presentation": "Hoogste regelnummer met een bedrag ongelijk aan 0,00","name": "Hoogste regelnummer met een bedrag ongelijk aan 0,00","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1518647970495393365"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bon","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__1518647970495392719","attributes": {},"features": {}
             },
@@ -12028,7 +12150,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1518647970497690933","concept": "TestGeval","presentation": "Hoogste regel plus laagste regel bedrag","name": "Hoogste regel plus laagste regel bedrag","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__1518647970495393365"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bon","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__1518647970495392719","attributes": {},"features": {}
             },
@@ -12086,10 +12208,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Numeriek"
       },"name": "Kleiner dan en Leeg - N","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919816"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936753240","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919816"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12114,6 +12240,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936753253","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919816"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12138,6 +12266,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936753265","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919816"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12162,6 +12292,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936753277","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919816"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12188,10 +12320,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Datum-Tijd"
       },"name": "Later dan en Leeg - DT","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927768"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936776089","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927768"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12216,6 +12352,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936776102","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927768"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12240,6 +12378,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936776114","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927768"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12268,10 +12408,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Rekenen"
       },"name": "Maal en Leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901915992"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936720541","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901915992"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12296,6 +12440,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936720554","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901915992"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12320,6 +12466,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936720566","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901915992"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12344,6 +12492,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936720578","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901915992"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12370,10 +12520,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Datum-Tijd"
       },"name": "Maximaal en Leeg - DT","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927734"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936768649","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927734"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12398,6 +12552,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936768662","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927734"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12422,6 +12578,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936768674","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927734"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12446,6 +12604,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936768686","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927734"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12472,10 +12632,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Numeriek"
       },"name": "Maximaal en Leeg - N","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919796"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936751502","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919796"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12500,6 +12664,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936751515","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919796"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12524,6 +12690,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936751527","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919796"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12548,6 +12716,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936751539","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919796"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12574,10 +12744,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Rekenen"
       },"name": "Min en Leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901911763"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936711995","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901911763"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12602,6 +12776,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936712008","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901911763"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12626,6 +12802,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936712020","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901911763"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12650,6 +12828,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936712032","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901911763"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12676,10 +12856,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Datum-Tijd"
       },"name": "Minimaal en Leeg - DT","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927716"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936765877","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927716"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12704,6 +12888,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936766497","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927716"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12728,6 +12914,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936766622","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927716"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12752,6 +12940,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936766722","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927716"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12778,10 +12968,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Numeriek"
       },"name": "Minimaal en Leeg - N","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919746"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936750116","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919746"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12806,6 +13000,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936750129","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919746"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12830,6 +13026,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936750141","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919746"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12854,6 +13052,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936750153","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919746"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12880,11 +13080,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "NumsMetEenheid","workingDate": "2000-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6109677196934711805"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__5081528872208246977","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2000-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6109677196934711805"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "rekening","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6109677196934628244","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6109677196936857926": "2","0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5141604394305480811": "2","0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6109677196934629651": "3","0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__6109677196934711629": "4","0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5141604394305481705": "5"
@@ -12906,10 +13106,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Datum-Tijd"
       },"name": "Ongelijk en Leeg - DT","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927800"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936778717","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927800"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12934,6 +13138,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936778730","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927800"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12958,6 +13164,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936778742","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919563"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901927800"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -12986,10 +13194,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Vergelijken Numeriek"
       },"name": "Ongelijk en Leeg - N","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901925915"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936760915","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901925915"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13014,6 +13226,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936760928","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901925915"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13038,6 +13252,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936760940","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901925915"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13062,6 +13278,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936760952","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901919512"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901925915"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13088,10 +13306,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Rekenen"
       },"name": "Plus en Leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905606"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901931719","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905606"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13116,6 +13338,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901932464","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905606"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13140,6 +13364,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901932677","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905606"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13164,6 +13390,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901932974","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905606"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13190,11 +13418,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Rekendatum","workingDate": "2000-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5466076230941388339"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__5466076230941829226","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2000-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5466076230941388339"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "o","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5466076230941388116","attributes": {},"features": {}
             }
@@ -13210,7 +13438,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__7389878680545098263","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2000-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5466076230941388339"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "o","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5466076230941388116","attributes": {},"features": {}
             }
@@ -13230,11 +13458,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Rekenjaar","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__426067791442692960"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8547199383205964312","concept": "TestGeval","presentation": "test003","name": "test003","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__426067791442692960"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "model","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__426067791442692337","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__426067791442692584": "2016"
@@ -13259,11 +13487,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "SamengesteldeCondities","workingDate": "2020-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__3348627138562155772"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__3348627138562218162","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__3348627138562155772"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bak","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562164923","attributes": {},"features": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562165736": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562166565": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562167210": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562169696": true
@@ -13299,7 +13527,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__3348627138562234931","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__3348627138562155772"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bak","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562164923","attributes": {},"features": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562165736": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562166565": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562167210": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562169696": false
@@ -13335,7 +13563,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__3348627138562238967","concept": "TestGeval","presentation": "003","name": "003","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__3348627138562155772"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bak","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562164923","attributes": {},"features": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562165736": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562166565": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562167210": false,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562169696": false
@@ -13371,7 +13599,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__3348627138562245175","concept": "TestGeval","presentation": "004","name": "004","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__3348627138562155772"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bak","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562164923","attributes": {},"features": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562165736": true,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562166565": false,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562167210": false,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562169696": false
@@ -13407,7 +13635,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__3348627138562257014","concept": "TestGeval","presentation": "005","name": "005","workingDate": "2020-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__3348627138562155772"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "bak","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562164923","attributes": {},"features": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562165736": false,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562166565": false,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562167210": false,"0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__3348627138562169696": false
@@ -13447,10 +13675,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Rekenen"
       },"name": "Som van en Leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901907020"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936709506","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901907020"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13475,6 +13707,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936709519","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901907020"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13499,6 +13733,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936709531","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901907020"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13523,6 +13759,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936709543","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901907020"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13549,11 +13787,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.eenheden"
       },"name": "TestOmrekenenMultiplicatieveExpressies","workingDate": "2025-07-01T00:00:00","ruleContexts": [
         "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869072955"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869159636","concept": "TestGeval","presentation": "TestOmrekenenBijDeling","name": "TestOmrekenenBijDeling","workingDate": "2025-07-01T00:00:00","ruleContexts": [
             "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869072955"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "m1","type": "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869038658","attributes": {
                 "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869064557": "120","b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869093430": "10","b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__5187310710869061024": "120"
@@ -13581,11 +13819,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "TestRegels 1","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__1165937504481308226","concept": "TestGeval","presentation": "Baasje1","name": "Baasje1","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "persoon1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5308915033918683372","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5308915033918683423": "Donald Duck"
@@ -13600,7 +13838,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__4569329870937863209","concept": "TestGeval","presentation": "Baasje2","name": "Baasje2","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "persoon1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5308915033918683372","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__5308915033918683423": "Lucky Luke"
@@ -13615,7 +13853,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__8763443231227329781","concept": "TestGeval","presentation": "Dader1","name": "Dader1","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5308915033918683370"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "roofdier1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__7593368399143898989","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__7593368399143900090": "Rataplan"
@@ -13634,11 +13872,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "TestRegels 2","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4936105317114451603"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__4936105317114457159","concept": "TestGeval","presentation": "T1","name": "T1","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4936105317114451603"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "werknemer1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114451334","attributes": {},"features": {}
             }
@@ -13647,7 +13885,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__4936105317114464643","concept": "TestGeval","presentation": "100","name": "100","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4936105317114451603"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "werknemer1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114451334","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114454756": "OV"
@@ -13666,7 +13904,7 @@
             }
           ],"name": "101","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4936105317114451603"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "forens1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114451334","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114454756": "Fiets"
@@ -13681,7 +13919,7 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__4788401614620991129","concept": "TestGeval","presentation": "102","name": "102","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4936105317114451603"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "werknemer1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114451334","attributes": {
                 "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__4936105317114454756": "Skateboard"
@@ -13696,10 +13934,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "TestSommatieMetMaximaleWaarde","workingDate": "2000-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__692850875544916292"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__692850875544916293"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__692850875544924314","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2000-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__692850875544916292"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__692850875544916293"
           ],"parameterSets": [],"objects": [
             {
               "id": "1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__692850875544914798","attributes": {
@@ -13719,10 +13961,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Toekennen_grootgetal - TS001","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430823"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__5406962236421433810","concept": "TestGeval","presentation": "01","name": "01","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430823"
           ],"parameterSets": [],"objects": [
             {
               "id": "klant1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039606845","attributes": {
@@ -13738,6 +13984,8 @@
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__4419334185017278381","concept": "TestGeval","presentation": "04","name": "04","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430823"
           ],"parameterSets": [],"objects": [
             {
               "id": "klant1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039606845","attributes": {},"features": {}
@@ -13755,10 +14003,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Toekennen_kleingetal - TS002","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+      ],"enabledRules": [
+        "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4419334185019729117"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__2209036349404156827","concept": "TestGeval","presentation": "002","name": "002","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__5406962236421430798"
+          ],"enabledRules": [
+            "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__4419334185019729117"
           ],"parameterSets": [],"objects": [
             {
               "id": "klant1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__8231172141039606845","attributes": {},"features": {}
@@ -13776,11 +14028,11 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "VergelijkenDomeinen","workingDate": "2018-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__7204910654612321736"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__7204910654612326289","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2018-07-01T00:00:00","ruleContexts": [
             "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__7204910654612321736"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "vergelijking1","type": "0ee82fa4-d058-4165-ad5a-d5321eff906c_ALEF_Testen.gegevens__7204910654612321643","attributes": {},"features": {}
             }
@@ -13797,10 +14049,14 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RekenenEnVergelijkenMetLeeg","virtual_package": "Rekenen"
       },"name": "Verminderd met en Leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+      ],"enabledRules": [
+        "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901914654"
       ],"parameterSets": [],"testGevallen": [
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936716060","concept": "TestGeval","presentation": "x en y","name": "x en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901914654"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13825,6 +14081,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936716073","concept": "TestGeval","presentation": "x en leeg","name": "x en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901914654"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13849,6 +14107,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936716085","concept": "TestGeval","presentation": "leeg en y","name": "leeg en y","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901914654"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13873,6 +14133,8 @@
         {
           "id": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527936716097","concept": "TestGeval","presentation": "leeg en leeg","name": "leeg en leeg","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901904911"
+          ],"enabledRules": [
+            "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901914654"
           ],"parameterSets": [],"objects": [
             {
               "id": "O1","type": "0e463b71-9624-46c5-9838-1c78b28e4454_ALEF_Testen.RekenenEnVergelijkenMetLeeg__6858308527901905271","attributes": {},"features": {}
@@ -13899,13 +14161,13 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RegelsMetdagsoorten"
       },"name": "WerkdagenTest","workingDate": "2021-07-01T00:00:00","ruleContexts": [
         "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-      ],"parameterSets": [
+      ],"enabledRules": [],"parameterSets": [
         "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
       ],"testGevallen": [
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311656750855","concept": "TestGeval","presentation": "rekenenen met dagsoorten","name": "rekenenen met dagsoorten","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -13931,7 +14193,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1286640424976222496","concept": "TestGeval","presentation": "rekenenen met leeg voor datum","name": "rekenenen met leeg voor datum","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -13954,7 +14216,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1286640424976587823","concept": "TestGeval","presentation": "rekenenen met leeg voor tijdsduur met dagsoort","name": "rekenenen met leeg voor tijdsduur met dagsoort","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -13971,7 +14233,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511621594529","concept": "TestGeval","presentation": "rekenenen met datum plus lege tijdsduur in dagsoort ","name": "rekenenen met datum plus lege tijdsduur in dagsoort ","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -13988,7 +14250,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511621594536","concept": "TestGeval","presentation": "rekenenen van leeg voor dagsoort plus dagsoort 1","name": "rekenenen van leeg voor dagsoort plus dagsoort 1","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14008,7 +14270,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511621744018","concept": "TestGeval","presentation": "rekenenen van leeg voor dagsoort plus dagsoort 2","name": "rekenenen van leeg voor dagsoort plus dagsoort 2","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14028,7 +14290,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2979301188651449660","concept": "TestGeval","presentation": "Inconsistentie met dagsoort en datum","name": "Inconsistentie met dagsoort en datum","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14048,7 +14310,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1286640424976251883","concept": "TestGeval","presentation": "VijfdeWerkdagNaKerst","name": "VijfdeWerkdagNaKerst","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14069,13 +14331,13 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.RegelsMetdagsoorten"
       },"name": "WerkdagenTest met Flow","workingDate": "2021-07-01T00:00:00","ruleContexts": [
         "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-      ],"parameterSets": [
+      ],"enabledRules": [],"parameterSets": [
         "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
       ],"testGevallen": [
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241327","concept": "TestGeval","presentation": "rekenenen met dagsoorten","name": "rekenenen met dagsoorten","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14101,7 +14363,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241342","concept": "TestGeval","presentation": "rekenenen met leeg voor datum","name": "rekenenen met leeg voor datum","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14124,7 +14386,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241353","concept": "TestGeval","presentation": "rekenenen met leeg voor tijdsduur met dagsoort","name": "rekenenen met leeg voor tijdsduur met dagsoort","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14141,7 +14403,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241360","concept": "TestGeval","presentation": "rekenenen met datum plus lege tijdsduur in dagsoort ","name": "rekenenen met datum plus lege tijdsduur in dagsoort ","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14158,7 +14420,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241368","concept": "TestGeval","presentation": "rekenenen van leeg voor dagsoort plus dagsoort 1","name": "rekenenen van leeg voor dagsoort plus dagsoort 1","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14178,7 +14440,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241380","concept": "TestGeval","presentation": "rekenenen van leeg voor dagsoort plus dagsoort 2","name": "rekenenen van leeg voor dagsoort plus dagsoort 2","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14198,7 +14460,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241392","concept": "TestGeval","presentation": "Inconsistentie met dagsoort en datum","name": "Inconsistentie met dagsoort en datum","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14218,7 +14480,7 @@
         {
           "id": "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511633241400","concept": "TestGeval","presentation": "VijfdeWerkdagNaKerst","name": "VijfdeWerkdagNaKerst","workingDate": "2021-07-01T00:00:00","ruleContexts": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__2451177311546257571"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "91ada6ff-f45e-4b59-8f7e-7fa6c3590a24_ALEF_Testen.RegelsMetdagsoorten__1621717511611314632"
           ],"objects": [
             {
@@ -14239,25 +14501,25 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Zonder testgevallen (commentaar)","workingDate": "2023-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-      ],"parameterSets": [],"testGevallen": []
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": []
     },
     {
       "id": "36930753-a919-4aa4-9b11-03574376892a_ALEF_Testen.testen__5661979300934972449","concept": "TestSet","presentation": "Zonder testgevallen (geen)","locatie": {
         "module": "ALEF_Testen","model": "ALEF_Testen.testen"
       },"name": "Zonder testgevallen (geen)","workingDate": "2023-07-01T00:00:00","ruleContexts": [
         "e29bcd0a-0a79-44cd-98ad-21833e17818b_ALEF_Testen.regels__6625365975316347097"
-      ],"parameterSets": [],"testGevallen": []
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": []
     },
     {
       "id": "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__892554989046935789","concept": "TestSet","presentation": "eenhedentest","locatie": {
         "module": "ALEF_Testen","model": "ALEF_Testen.eenheden"
       },"name": "eenhedentest","workingDate": "2022-07-01T00:00:00","ruleContexts": [
         "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__618444817979685156"
-      ],"parameterSets": [],"testGevallen": [
+      ],"enabledRules": [],"parameterSets": [],"testGevallen": [
         {
           "id": "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__892554989046935970","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2022-07-01T00:00:00","ruleContexts": [
             "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__618444817979685156"
-          ],"parameterSets": [],"objects": [
+          ],"enabledRules": [],"parameterSets": [],"objects": [
             {
               "id": "t","type": "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__618444817979685301","attributes": {
                 "b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__618444817979685457": "81","b24f849c-a90d-44fd-9eb3-6bac79d30f04_ALEF_Testen.eenheden__618444817979685549": "1"
@@ -14279,13 +14541,13 @@
         "module": "ALEF_Testen","model": "ALEF_Testen.TestSetMetRegelEnParam"
       },"name": "rangeTest","workingDate": "2005-04-05T00:00:00","ruleContexts": [
         "651e53ca-23f3-4df5-8764-f83b7768e808_ALEF_Testen.TestSetMetRegelEnParam__2776819910197271258"
-      ],"parameterSets": [
+      ],"enabledRules": [],"parameterSets": [
         "651e53ca-23f3-4df5-8764-f83b7768e808_ALEF_Testen.TestSetMetRegelEnParam__7244074650062353137"
       ],"testGevallen": [
         {
           "id": "651e53ca-23f3-4df5-8764-f83b7768e808_ALEF_Testen.TestSetMetRegelEnParam__7244074650062347980","concept": "TestGeval","presentation": "001","name": "001","workingDate": "2005-04-05T00:00:00","ruleContexts": [
             "651e53ca-23f3-4df5-8764-f83b7768e808_ALEF_Testen.TestSetMetRegelEnParam__2776819910197271258"
-          ],"parameterSets": [
+          ],"enabledRules": [],"parameterSets": [
             "651e53ca-23f3-4df5-8764-f83b7768e808_ALEF_Testen.TestSetMetRegelEnParam__7244074650062353137"
           ],"objects": [
             {

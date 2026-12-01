@@ -257,6 +257,7 @@ export class TestRunnerUI {
     this.workingDate = '2025-01-01T00:00:00';
     this.lazyEval = true;
     this.selectedRuleContextIds = [];
+    this.selectedEnabledRuleIds = [];
     this.selectedParamSetIds = [];
     this.objects = [];
     this.facts = [];
@@ -526,6 +527,7 @@ export class TestRunnerUI {
     } else {
       this.workingDate = ts.workingDate || '2025-01-01T00:00:00';
       this.selectedRuleContextIds = (ts.ruleContexts || []).slice();
+      this.selectedEnabledRuleIds = (ts.enabledRules || []).slice();
       this.selectedParamSetIds = (ts.parameterSets || []).slice();
       this.objects = [];
       this.facts = [];
@@ -559,6 +561,9 @@ export class TestRunnerUI {
     this.selectedRuleContextIds = Array.isArray(tg.ruleContexts) && tg.ruleContexts.length
       ? tg.ruleContexts.slice()
       : (ts?.ruleContexts || []).slice();
+    this.selectedEnabledRuleIds = Array.isArray(tg.enabledRules) && tg.enabledRules.length
+      ? tg.enabledRules.slice()
+      : (ts?.enabledRules || []).slice();
     this.selectedParamSetIds = Array.isArray(tg.parameterSets)
       ? tg.parameterSets.slice()
       : (ts?.parameterSets || []).slice();
@@ -593,6 +598,7 @@ export class TestRunnerUI {
 
     this.workingDate = preset.workingDate;
     this.selectedRuleContextIds = preset.ruleContexts.slice();
+    this.selectedEnabledRuleIds = [];
     this.selectedParamSetIds = preset.parameterSets.slice();
     this.objects = JSON.parse(JSON.stringify(preset.objects));
     this.facts = JSON.parse(JSON.stringify(preset.facts));
@@ -625,6 +631,7 @@ export class TestRunnerUI {
       workingDate: this.workingDate,
       lazyEval: this.lazyEval,
       ruleContexts: this.selectedRuleContextIds,
+      enabledRules: this.selectedEnabledRuleIds,
       parameterSets: this.selectedParamSetIds,
       objects: this.objects.map(o => {
         const attributes = {};
@@ -694,6 +701,7 @@ export class TestRunnerUI {
           workingDate: tg.workingDate || ts.workingDate || '2025-01-01T00:00:00',
           lazyEval: this.lazyEval,
           ruleContexts: (Array.isArray(tg.ruleContexts) && tg.ruleContexts.length ? tg.ruleContexts : (ts.ruleContexts || [])),
+          enabledRules: (Array.isArray(tg.enabledRules) && tg.enabledRules.length ? tg.enabledRules : (ts.enabledRules || [])),
           parameterSets: (Array.isArray(tg.parameterSets) ? tg.parameterSets : (ts.parameterSets || [])),
           objects: normObjects,
           facts: tg.facts || [],
@@ -1212,12 +1220,23 @@ export class TestRunnerUI {
         </div>`;
     }
 
+    const enabledRuleHtml = this.selectedEnabledRuleIds.length ? `
+      <div class="chip-list" style="margin-top:6px">
+        <span style="font-size:11px;color:var(--muted);align-self:center">Regel-filter:</span>
+        ${this.selectedEnabledRuleIds.map(rid => {
+          const rNode = this.index?.resolveRef?.(rid)?.node;
+          const rLabel = rNode?.presentation || rNode?.name || rid.split('__').pop();
+          return `<span class="chip" title="${esc(rid)}">🎯 ${esc(rLabel)}<button class="chip-x" data-remove-rule="${esc(rid)}" title="Verwijder regel-filter">✕</button></span>`;
+        }).join('')}
+      </div>` : '';
+
     return `
       <div class="chip-picker">
         <div class="chip-list">
           ${selectedChips || '<span style="font-size:12px;color:var(--muted)">Geen regelgroep gekozen</span>'}
           <button class="chip-add-btn" id="btnToggleRgPicker">${this.rgPickerOpen ? 'Sluiten' : '+ Regelgroep'}</button>
         </div>
+        ${enabledRuleHtml}
         ${popoverHtml}
       </div>`;
   }
@@ -1677,6 +1696,13 @@ export class TestRunnerUI {
       btn.addEventListener('click', () => {
         const id = btn.dataset.removeRg;
         this.selectedRuleContextIds = this.selectedRuleContextIds.filter(x => x !== id);
+        this.render();
+      });
+    });
+    this.el.querySelectorAll('[data-remove-rule]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.removeRule;
+        this.selectedEnabledRuleIds = this.selectedEnabledRuleIds.filter(x => x !== id);
         this.render();
       });
     });
